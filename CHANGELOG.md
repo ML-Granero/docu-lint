@@ -1,0 +1,25 @@
+# What’s new in Docu Lint
+
+## December 29, 2026
+
+### Check more kinds of writing
+
+You can now choose **General writing**, **Blog post**, **Documentation**, **README**, or **Changelog**. Each profile looks for different things. For example, Documentation flags phrases like “simply install” that can gloss over a tricky step. README checks whether readers have a section to help them get started.
+
+### Bring your own document
+
+In the [browser app](README.md#run-the-browser-app-locally), paste a passage or drop in a Word (.docx), PDF, OpenDocument (.odt), HTML, Markdown, MDX, or plain-text file. For Google Docs, paste your text or download a Word copy first.
+
+Your writing stays on your device. Docu Lint reads selectable text in PDFs, so scans and images won’t work. If a check needs formatting the file doesn’t preserve, the report lists it as excluded.
+
+### Review suggestions at your own pace
+
+- **Try a sample** to explore the checker before opening your own work.
+- **Click a finding** to jump to the passage and see a suggested edit when one is available.
+- **Turn off a rule** if it doesn’t fit your writing. You can restore it during the same session.
+- **Edit and recheck** the text without changing your original file. Copy any edits you want to keep before reloading the page.
+- **Download a report** to keep the findings or share them with an editor.
+
+### For writers who started with the blog checker
+
+You can still check a post from the terminal or open the local blog review. The terminal keeps the Blog post settings by default. The new browser app starts with General writing, so a short note won’t be judged against blog writing targets.

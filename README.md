@@ -4,6 +4,8 @@ Check English writing for repeated words, vague links, inconsistent product name
 skipped headings and more. The web app runs the Python rules in your browser.
 No account, API key or document upload is required.
 
+[What’s new in Docu Lint](CHANGELOG.md)
+
 ## Check a document
 
 Choose **Try a sample**, paste text or drop a file onto the page. Select a writing
@@ -93,3 +95,11 @@ pinned browser dependencies into the site. After editing the engine or dependenc
 use Node 22.13+ and run `npm ci --ignore-scripts` followed by `npm run build`.
 Commit the updated assets with your changes. Keep private drafts and site settings
 outside docs. [Third-party notices](docs/lib/NOTICE.txt).
+
+
+## Keep readers informed
+
+When a change affects writers, update [What’s new](CHANGELOG.md) in the same
+change. Put the newest date first. Describe what readers can do, where to find
+it and any limits that matter. Include fixes in terms of the problem readers
+experienced. Leave out internal maintenance and changes still in planning.

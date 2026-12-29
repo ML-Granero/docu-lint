@@ -51,6 +51,7 @@ button:disabled{cursor:wait;opacity:.7}
 #status,#note{margin:12px 0;overflow-wrap:anywhere}
 #status{color:#963b25}
 footer{padding:24px 0 35px;margin-top:44px;border-top:1px solid var(--line);font-size:13px}
+.resources{display:flex;gap:20px}
 footer a{font-size:13px}
 dialog{max-width:min(500px,92%);padding:36px;overflow:auto;color:var(--ink)}
 dialog::backdrop{background:#1a172d77}
