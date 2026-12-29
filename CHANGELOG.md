@@ -2,6 +2,14 @@
 
 ## December 29, 2026
 
+### See what shaped your results
+
+- Expand **Common clichés**, **Style**, or **Formatting** to see which rules passed, which came close and which need attention. Each finding now shows its severity.
+- For drafts of 150 words or more, expand **AI-likeness** to explore nine writing patterns. The score describes the text and cannot tell you who wrote it.
+- Turn on **Three Rooms analysis** before checking a draft to see whether it focuses on what changed, what readers stand to gain or lose, or how a product helps. Enter a product name and website if you want the checker to recognize them. You can review individual sections and download the analysis with your findings.
+
+The Three Rooms analysis draws on training from [LEANSTACK](https://leanstack.com/), founded by Ash Maurya, author of *Running Lean*. Docu Lint uses its own scoring.
+
 ### Open Docu Lint in your browser
 
 [Start checking your writing](https://ml-granero.github.io/docu-lint/) without installing anything or signing in. Choose **Try a sample** to see the checker in action. The public app checks your text on your device without using Quarry.

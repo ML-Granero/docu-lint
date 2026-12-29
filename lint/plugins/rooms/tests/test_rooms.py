@@ -25,6 +25,22 @@ def analyze(path):
     return rooms.analyze(path.read_text().split("\n"), path.stem)
 
 
+class Settings(unittest.TestCase):
+    def test_optional_brand_and_literal_matches(self):
+        cfg = rooms.load_settings(product="", domain="")
+        self.assertIsNone(cfg["product_rx"].search("Acme and other products"))
+        custom = rooms.load_settings(product="A.B", domain="demo.test")
+        self.assertIsNotNone(custom["product_rx"].search("Meet A.B today"))
+        self.assertIsNone(custom["product_rx"].search("Meet AxB today"))
+        self.assertEqual(rooms.load_settings()["product"], "Acme")
+
+    def test_external_links(self):
+        from rooms_score import external
+        self.assertFalse(external("https://docs.demo.test/start", "demo.test"))
+        self.assertTrue(external("https://other.test/demo.test", "demo.test"))
+        self.assertTrue(external("https://demo.test", ""))
+
+
 class Fixtures(unittest.TestCase):
     def test_each_room_is_recognized(self):
         for name, room in [("room1-shift", 1), ("room2-stakes", 2), ("room3-feature", 3)]:

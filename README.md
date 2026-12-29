@@ -39,6 +39,20 @@ before compression. Files are limited to 20 MB and checks to 500,000 characters.
 Line numbers refer to the extracted text. Scans, images and encrypted files are
 unsupported. The checker uses patterns and cannot verify facts or authorship.
 
+## Read your results
+
+Expand any category to see the grade for each rule. AI-likeness shows nine writing
+patterns in drafts of at least 150 words. Its score cannot establish authorship.
+
+For marketing drafts, enable **Three Rooms analysis** before checking. Optionally
+enter a product and website. The checker uses these as text matches and never visits
+the website. It shows how much of the recognized material covers change, stakes
+and product, with suggestions and a section breakdown. Both analyses are advisory.
+
+Three Rooms draws on [LEANSTACK](https://leanstack.com/) training. LEANSTACK
+was founded by Ash Maurya, author of *Running Lean*. Docu Lint uses its own
+[signals and scoring](lint/plugins/rooms/README.md).
+
 ## Run the browser app locally
 
 From the repository root run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`

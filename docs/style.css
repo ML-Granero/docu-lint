@@ -86,3 +86,31 @@ mark{background:#ffedac;color:inherit}
  .tabs{gap:12px}.tabs button,#example,nav a,nav button{font-size:12px}
  #source{max-height:32vh}#list{max-height:none}
 }
+
+.toggle{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer;margin:20px 0 4px}
+.toggle input{width:17px;height:17px;accent-color:var(--accent);margin:0}
+.tip,#brand label{font-size:13px}
+#brand input{font:inherit;font-size:14px;display:block;width:100%;border:1px solid #cecbdc;border-radius:8px;padding:8px 10px;margin:4px 0 8px}
+#brand{margin-top:10px}
+.tip a,#analysis a,#analysis button{color:var(--accent);font-size:inherit}
+#analysis{margin:0 0 20px;display:grid;gap:12px;font-size:14px;overflow-wrap:anywhere}
+.cards,.signals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+#analysis details{border:1px solid var(--line);background:white;border-radius:14px;padding:14px 16px;min-width:0}
+#analysis summary{cursor:pointer}
+#analysis summary::marker{color:var(--accent)}
+#analysis summary strong{margin-right:12px;font-size:15px}
+#analysis p,#analysis details details{margin-top:10px}
+#analysis button{margin-left:8px}
+#analysis .row{gap:10px}
+.grade{font-size:12px;font-weight:650;padding:3px 9px;border-radius:12px;display:inline-block;white-space:nowrap}
+.green{color:#156346;background:#e3f5eb;accent-color:#26845c}
+.yellow{color:#805000;background:#fff0c6;accent-color:#ce8b0d}
+.red{color:#a32e32;background:#ffe7e6;accent-color:#c64446}
+.none{color:var(--accent);background:#efecff}
+#list .grade{display:table;margin:6px 0}
+.rule{border-top:1px solid var(--line);padding-top:9px;margin-top:9px;font-size:13px}
+.rule span:first-child::first-letter{text-transform:uppercase}
+.signals:not(:empty){margin:14px 0}
+.signals section{padding:14px;background:var(--paper);border-radius:10px;height:100%}
+progress{accent-color:var(--accent);display:block;width:100%;height:10px;margin-top:6px}
+@media(max-width:900px){.cards,.signals{grid-template-columns:1fr}}

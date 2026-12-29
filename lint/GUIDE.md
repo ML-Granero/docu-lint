@@ -15,8 +15,8 @@ The docs, readme and changelog profiles also use the general checks.
 - **changelog** looks for a release heading with a version, ISO date or “Unreleased”.
 
 The heading checks look for Markdown headings. The web app skips structural checks
-on PDFs and skips image and link rules for Word and ODT. The AI-likeness estimate
-and site plugins are features of the local Python tools.
+on PDFs and skips image and link rules for Word and ODT. The web app includes
+AI-likeness and optional Three Rooms feedback. Site-specific plugins run locally.
 
 ## Where the rules come from
 
@@ -135,13 +135,24 @@ A site's own requirements (frontmatter fields, picture folders) come from a plug
 
 ## AI-likeness score
 
-**Why:** a single 0–100 number for how likely readers or detection tools are to flag the post as
-machine-written. Under 30 is low, 30–59 medium, 60 and above high.
+Expand **AI-likeness** to see nine patterns, including repeated transitions, em dashes
+and uniform sentence lengths. Each bar shows the strength of a pattern on the
+checker’s scale. A higher bar means a closer match. The weighted score runs from
+0 to 100. Under 30 is low, 30–59 medium and 60 or above high. It is neither a
+probability nor evidence of authorship. Drafts under 150 words get no score.
 
-**Based on:** nine common AI-detection signals, such as em-dash overuse, repeated "It isn't X.
-It's Y.", choppy or uniform sentences, stock transitions ("Moreover", "Furthermore"),
-rule-of-three lists, and words detectors associate with AI. It is an estimate: real detectors
-also run a language model, which this score does not. Posts under 150 words get no score.
+## Three Rooms
+
+Turn on **Three Rooms analysis** before checking a draft. The optional product
+and website fields help the checker recognize product mentions and links.
+Room 1 describes a change, Room 2 explains its stakes, and Room 3 shows how a
+product helps. The percentages describe the mix of recognized signals. There
+is no ideal split. Drafts under 150 words or below 30% signal coverage get
+an explanation instead of a mix. The web version looks for a next step without
+requiring campaign tracking links.
+
+Inspired by [LEANSTACK](https://leanstack.com/) training. Docu Lint defines
+the scoring rules. Both advisory analyses leave your category grades unchanged.
 
 ## Plugins
 

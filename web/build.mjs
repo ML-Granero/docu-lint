@@ -13,7 +13,8 @@ for (const font of ['dm-sans','newsreader']) {
   asset('@fontsource-variable/'+font+'/LICENSE',font+'-LICENSE.txt')
 }
 for (const pkg of ['fflate','pdfjs-dist']) asset(pkg+'/LICENSE',pkg+'-LICENSE.txt')
-const paths = ['lint.py','rules.json','profiles.json',
-  ...readdirSync('lint/engine').filter(f=>f.endsWith('.py')).map(f=>'engine/'+f)]
+const paths = ['rooms.py','rooms_parse.py','rooms_score.py','rooms_suggest.py','rooms.json']
+  .map(f=>'plugins/rooms/'+f).concat(['lint.py','rules.json','profiles.json',
+  ...readdirSync('lint/engine').filter(f=>f.endsWith('.py')).map(f=>'engine/'+f)])
 writeFileSync('docs/engine.json',JSON.stringify(Object.fromEntries(
   paths.map(f=>[f,readFileSync('lint/'+f,'utf8')]))))

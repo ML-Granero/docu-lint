@@ -1,9 +1,12 @@
+import {acknowledge,analysis,badge} from './analysis.js'
 import {readFile} from './readers.js'
 const $ = id => document.getElementById(id)
 const input=$('text'), profile=$('profile'), run=$('run')
 const disabled=new Set()
 let fileName='', ext='', report, serial=0, worker, loading=false
-const labels={'ai-slop':'Common clichés',format:'Formatting',style:'Style'}
+let reportRows=[]
+$('rooms').onchange=()=>{ $('brand').hidden=!$('rooms').checked }
+acknowledge($('credit'))
 const profiles=JSON.parse((await (await fetch('./engine.json')).json())['profiles.json'])
 profile.onchange=()=>{ $('description').textContent=profiles[profile.value].description }
 profile.onchange()
@@ -61,7 +64,7 @@ window.ondrop=e=>{
   if(!$('start').hidden) choose(e.dataTransfer.files[0])
 }
 function unlock(){
-  run.disabled=input.disabled=profile.disabled=$('clear').disabled=$('example').disabled=false
+  run.disabled=$('rooms').disabled=$('product').disabled=$('domain').disabled=input.disabled=profile.disabled=$('clear').disabled=$('example').disabled=false
   $('status').textContent=''
 }
 function error(message){
@@ -80,6 +83,21 @@ function check(){
     $('status').textContent='Please check one section at a time, up to 500,000 characters.'
     return
   }
+  let rooms=null
+  if($('rooms').checked){
+    let domain=$('domain').value.trim()
+    if(domain){
+      try{
+        domain=new URL(/^https?:\/\//i.test(domain)?domain:'https://'+domain).hostname.replace(/^www\./,'')
+        if(!domain.includes('.')) throw new Error()
+      } catch {
+        $('status').textContent='Enter a website such as example.com or leave it blank.'
+        $('domain').focus()
+        return
+      }
+    }
+    rooms={product:$('product').value.trim(),domain}
+  }
   if(!worker){
     worker=new Worker('./check.js')
     worker.onerror=()=>error('Could not start the checker. Refresh the page to retry.')
@@ -93,9 +111,9 @@ function check(){
       render()
     }
   }
-  run.disabled=input.disabled=profile.disabled=$('clear').disabled=$('example').disabled=true
+  run.disabled=$('rooms').disabled=$('product').disabled=$('domain').disabled=input.disabled=profile.disabled=$('clear').disabled=$('example').disabled=true
   $('status').textContent='Checking locally… The first run may take a few seconds.'
-  worker.postMessage({id:++serial,text:input.value,profile:profile.value,disabled:[...skipped()]})
+  worker.postMessage({id:++serial,text:input.value,profile:profile.value,rooms,disabled:[...skipped()]})
 }
 function skipped(){
   const skip=new Set(disabled)
@@ -119,11 +137,10 @@ function add(parent,tag,text){
 function render(){
   $('results').hidden=false
   $('start').hidden=true
-  const findings=report.results.flatMap(r=>r.findings.map(f=>({...f,rule:r.id})))
+  const findings=report.results.flatMap(r=>r.findings.map(f=>({...f,rule:r.id,level:r.level,severity:r.severity})))
   findings.sort((a,b)=>(a.line||Infinity)-(b.line||Infinity))
   $('summary').textContent=findings.length?findings.length+' finding'+(findings.length===1?'':'s')+' to review':'No issues found'
-  const scores=Object.entries(report.summary).map(([k,v])=>(labels[k]||k)+' '+v.passed+'/'+v.total)
-  $('meta').textContent=[report.file,profile.selectedOptions[0].text,...scores,
+  $('meta').textContent=[report.file,profile.selectedOptions[0].text,report.metrics.word_count+' words',
     report.excluded.length?'Excluded rules — '+report.excluded.join(', '):''].filter(Boolean).join(' · ')
   $('reset').hidden=!disabled.size
   const source=$('source'),list=$('list')
@@ -147,18 +164,22 @@ function render(){
     el.append(chars.slice(end).join(''))
     return el
   })
+  function goToLine(n){
+    source.querySelector('.selected')?.classList.remove('selected')
+    const line=lines[n-1]
+    if(!line) return
+    line.classList.add('selected')
+    line.scrollIntoView({block:'center'})
+  }
+  reportRows=analysis($('analysis'),report,goToLine)
   if(!findings.length) add(list,'p','All active rules passed. Review meaning and accuracy separately.')
   for(const f of findings){
     const item=add(list,'section','')
     if(f.line){
       const jump=add(item,'button','Line '+f.line+' · '+(f.match||f.rule))
-      jump.onclick=()=>{
-        source.querySelector('.selected')?.classList.remove('selected')
-        const line=lines[f.line-1]
-        line.classList.add('selected')
-        line.scrollIntoView({block:'center'})
-      }
+      jump.onclick=()=>goToLine(f.line)
     } else add(item,'strong','Whole document')
+    badge(item,f.level,f.severity)
     add(item,'p',f.message)
     if(f.replacement!=null) add(item,'small','Suggested edit → '+(f.replacement||'Remove this phrase'))
     const mute=add(item,'button','Turn off '+f.rule)
@@ -169,9 +190,9 @@ function render(){
   window.scrollTo(0,0)
 }
 $('download').onclick=()=>{
-  const rows=['Docu Lint', $('meta').textContent, $('summary').textContent,'']
+  const rows=['Docu Lint', $('meta').textContent, $('summary').textContent,'',...reportRows,'','Findings']
   for(const r of report.results) for(const f of r.findings){
-    rows.push((f.line?'Line '+f.line:'Document')+' · '+r.id+' · '+(f.match||''),f.message)
+    rows.push((f.line?'Line '+f.line:'Document')+' · '+r.severity+' · '+r.id+' · '+(f.match||''),f.message)
     if(f.replacement!=null) rows.push('Suggested edit: '+(f.replacement||'Remove this phrase'))
     rows.push('')
   }

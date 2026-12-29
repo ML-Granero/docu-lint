@@ -122,7 +122,7 @@ def split_suggestion(mix, sections, cfg):
     named = [f"Room {r}: " + ", ".join(f"\"{t}\"" for t in leaders[r][:3]) for r in sorted(leaders)]
     listed = f" ({'; '.join(named)})" if len(leaders) > 1 else ""
     return [{"text": f"The content is mixed. Check whether it could be {max(len(big), 2)} "
-                     f"separate posts{listed}. See the Room guidelines in the Guide tab.",
+                     f"separate posts{listed}.",
              "lines": None}]
 
 

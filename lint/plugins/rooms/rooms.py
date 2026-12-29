@@ -31,22 +31,31 @@ TONES = {"focused": "green", "mostly": "green", "leaning": "yellow", "mixed": "y
          "not-enough": "none"}
 
 
-def load_settings(path=SETTINGS):
+def load_settings(path=SETTINGS, *, product=None, domain=None):
     cfg = json.loads(Path(path).read_text())
+    if product is not None:
+        cfg["product"] = product.strip()
+    if domain is not None:
+        cfg["domain"] = domain.strip().lower()
     brand, host = cfg["product"], cfg["domain"]
     def expand(value):
         if isinstance(value, str):
-            return value.replace("{brand}", brand).replace("{host}", host)
+            return value.replace("{brand}", brand or "your product").replace("{host}", host)
         if isinstance(value, list):
             return [expand(v) for v in value]
         if isinstance(value, dict):
             return {k: expand(v) for k, v in value.items()}
         return value
     cfg = expand(cfg)
-    cfg["product_rx"] = re.compile(r"\b" + re.escape(brand) + r"\b", re.I)
+    # An empty field must never match a word boundary or the sample brand.
+    product_pattern = re.escape(brand) if brand else r"(?!)"
+    domain_pattern = re.escape(host) if host else r"(?!)"
+    cfg["product_rx"] = re.compile(r"(?<!\w)" + product_pattern + r"(?!\w)", re.I)
     for fam in cfg["families"]:
         fam["domain"] = host
-        fam["rx"] = [re.compile(p.replace("{product}", re.escape(brand)).replace("{domain}", re.escape(host)), re.I | re.M) for p in fam.get("patterns", [])]
+        fam["rx"] = [re.compile(p.replace("{product}", product_pattern)
+                                .replace("{domain}", domain_pattern), re.I | re.M)
+                     for p in fam.get("patterns", [])]
     return cfg
 
 

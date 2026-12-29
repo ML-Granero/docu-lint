@@ -43,6 +43,15 @@
 <label for="profile">Writing profile</label>
 <select id="profile"><option value="general">General writing</option><option value="blog">Blog post</option><option value="docs">Documentation</option><option value="readme">README</option><option value="changelog">Changelog</option></select>
 <p id="description"></p>
+<label class="toggle"><input type="checkbox" id="rooms"> Three Rooms analysis</label>
+<p class="tip">See how your draft balances change, stakes and product. 150+ words.</p>
+<div id="brand" hidden>
+<label for="product">Product name (optional)</label>
+<input id="product" placeholder="e.g. Acme" maxlength="80" autocomplete="off">
+<label for="domain">Website (optional)</label>
+<input id="domain" placeholder="e.g. acme.com" maxlength="255" autocomplete="off">
+<p class="tip" id="credit"></p>
+</div>
 <div class="flex"></div>
 <p class="privacy"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg> Your text stays on this device</p>
 <button class="primary row" id="run">Check writing <span>→</span></button>
@@ -54,6 +63,7 @@
 <div class="row actions"><button id="back">← Edit text</button><button class="outline" id="download">Download report ↓</button></div>
 <h1 id="summary" tabindex="-1"></h1>
 <p id="meta"></p>
+<div id="analysis"></div>
 <div class="review"><article><h2>Document</h2><div id="source"></div></article>
 <article><div class="row"><h2>Findings</h2><button id="reset" hidden>Restore rules</button></div><div id="list"></div></article></div>
 </section>
@@ -67,6 +77,7 @@
 <dialog><button class="close" aria-label="Close">×</button><h2>How it works</h2>
 <p>Paste text or open a file. For Google Docs, download a Word copy first. Pick a profile and click Check writing.</p>
 <p>Docu Lint runs English writing rules in your browser. It downloads the checker once per uncached visit. Your text stays in this tab and is lost when you reload.</p>
+<p>Expand a category to see each rule’s grade. AI-likeness and optional Three Rooms feedback are advisory. Both need at least 150 words to give a score.</p>
 <p>Click a finding to locate it, or turn off a rule for this session. Edit the extracted text and recheck it. Your original file stays unchanged.</p>
 <p>For Word and ODT we read paragraphs and standard headings. PDF checks use selectable text only. Scans, images and password-protected files are unsupported. Use Markdown for the most complete formatting checks.</p>
 </dialog>

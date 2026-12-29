@@ -42,4 +42,4 @@ The signals and thresholds live in `lint/plugins/rooms/rooms.json`.
 
 ## Source
 
-The Three Rooms framework, as taught in the "Building a 100X Content Marketing Pipeline with AI" sessions (LeanStack); signals and thresholds are in `rooms.json`.
+This independent analysis draws on the Three Rooms framework from [LEANSTACK](https://leanstack.com/)’s “Building a 100X Content Marketing Pipeline with AI” training. LEANSTACK was founded by [Ash Maurya](https://ashmaurya.com/about), author of *Running Lean*. Docu Lint defines the signals and thresholds in `rooms.json`.

@@ -1,7 +1,16 @@
 """Scoring paragraphs, the Room mix, and the result level."""
+from urllib.parse import urlsplit
 from rooms_parse import LINK
 
 ROOMS = (1, 2, 3)
+
+
+def external(url, domain):
+    try:
+        host = urlsplit(url).hostname
+    except ValueError:
+        return False
+    return bool(host and (not domain or (host != domain and not host.endswith("." + domain))))
 
 
 def family_hits(fam, p):
@@ -11,7 +20,7 @@ def family_hits(fam, p):
     found = [m.group(0) for rx in fam["rx"] for m in rx.finditer(p["text"])]
     if fam.get("special") == "external_link":
         found += [url for _, url in LINK.findall(p["text"])
-                  if url.startswith("http") and fam["domain"] not in url]
+                  if url.startswith("http") and external(url, fam["domain"])]
     return found
 
 
