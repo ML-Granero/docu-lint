@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+/lint/site.json
+/drafts/
+/tmp/
+.env
+.DS_Store

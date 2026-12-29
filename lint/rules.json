@@ -1,0 +1,511 @@
+{
+  "version": 1,
+  "baseline": "Default thresholds were measured on one blog's published posts. Re-measure them on your own published posts.",
+  "categories": {
+    "ai-slop": "Phrases and constructions that mark text as machine-written",
+    "style": "Rhythm and voice measured against the published blog baseline",
+    "format": "Frontmatter and publishing requirements"
+  },
+  "plugins": {},
+  "rules": [
+    {
+      "id": "ai-openers",
+      "category": "ai-slop",
+      "type": "pattern",
+      "patterns": [
+        "\\bin today['’]s\\b",
+        "\\bdelv(e|es|ing)\\b",
+        "\\blet['’]s (explore|dive|unpack)\\b",
+        "\\bas we navigate\\b",
+        "\\bit['’]s worth noting\\b",
+        "\\b(ever-evolving|rapidly evolving|fast-paced) (development |software )?landscape\\b",
+        "\\bmore important than ever\\b",
+        "\\btapestry\\b",
+        "\\bin the realm of\\b"
+      ],
+      "max": 0,
+      "message": "AI-sounding construction. Open with a direct claim instead.",
+      "severity": "warning",
+      "fix": "agent"
+    },
+    {
+      "id": "hype",
+      "category": "ai-slop",
+      "type": "pattern",
+      "patterns": [
+        "\\brevolutionary\\b",
+        "\\bthe future is here\\b",
+        "\\bparadigm shift\\b",
+        "\\bsynergy\\b",
+        "\\bbest-in-class\\b"
+      ],
+      "max": 0,
+      "message": "Hype word. State the concrete claim and back it with a number.",
+      "severity": "warning",
+      "fix": "agent"
+    },
+    {
+      "id": "not-x-its-y",
+      "category": "ai-slop",
+      "type": "pattern",
+      "patterns": [
+        "\\b(isn['’]t|is not|wasn['’]t|aren['’]t|not)\\b[^.;\\n]{0,80}(\\.\\s+It['’]s|;\\s*it['’]s|,\\s*it['’]s|\\s—\\s*it['’]s)\\b"
+      ],
+      "max": 1,
+      "message": "\"It isn't X. It's Y.\" frame used more than once. Published posts use it at most once.",
+      "severity": "warning",
+      "fix": "agent"
+    },
+    {
+      "id": "heres-the-setup",
+      "category": "ai-slop",
+      "type": "pattern",
+      "patterns": [
+        "\\bhere['’]s the (thing|catch|kicker|problem|truth|part|point|deal)\\b",
+        "\\bthe (real|hard|uncomfortable) (truth|part|question)\\b"
+      ],
+      "max": 0,
+      "message": "Setup phrase that delays the point. Say the point.",
+      "severity": "warning",
+      "fix": "agent"
+    },
+    {
+      "id": "telling-feelings",
+      "category": "ai-slop",
+      "type": "pattern",
+      "patterns": [
+        "\\byou['’]re (probably|likely) (frustrated|tired|worried|feeling)\\b",
+        "\\byou (probably|likely) feel\\b"
+      ],
+      "max": 0,
+      "message": "Don't tell the reader what they feel.",
+      "severity": "warning",
+      "fix": "agent"
+    },
+    {
+      "id": "hedging",
+      "category": "style",
+      "type": "pattern",
+      "patterns": [
+        {
+          "pattern": "\\bmight potentially\\b",
+          "replace": "might"
+        },
+        {
+          "pattern": "\\bcould possibly\\b",
+          "replace": "could"
+        },
+        "\\bit could be argued\\b",
+        "\\bin our humble opinion\\b",
+        "\\bwe think maybe\\b"
+      ],
+      "max": 0,
+      "message": "Hedge. Take the position directly.",
+      "severity": "warning",
+      "fix": "agent"
+    },
+    {
+      "id": "redundant-pairs",
+      "category": "style",
+      "severity": "warning",
+      "fix": "agent",
+      "type": "pattern",
+      "max": 0,
+      "patterns": [
+        "\\bend results?\\b",
+        {
+          "pattern": "\\bpast history\\b",
+          "replace": "history"
+        },
+        {
+          "pattern": "\\babsolutely (essential)\\b",
+          "replace": "\\1"
+        },
+        "\\babsolutely (?:necessary|critical)\\b",
+        {
+          "pattern": "\\beach and every\\b",
+          "replace": "every"
+        },
+        {
+          "pattern": "\\bfree gift\\b",
+          "replace": "gift"
+        },
+        "\\badded bonus\\b",
+        "\\badvance planning\\b",
+        {
+          "pattern": "\\bbasic fundamentals\\b",
+          "replace": "fundamentals"
+        },
+        "\\bclose proximity\\b",
+        {
+          "pattern": "\\bcompletely (eliminate|destroy|finish)\\b",
+          "replace": "\\1"
+        },
+        "\\bfinal outcome\\b",
+        {
+          "pattern": "\\bfuture plans\\b",
+          "replace": "plans"
+        },
+        {
+          "pattern": "\\bjoin together\\b",
+          "replace": "join"
+        },
+        {
+          "pattern": "\\bcombine together\\b",
+          "replace": "combine"
+        },
+        {
+          "pattern": "\\bcollaborate together\\b",
+          "replace": "collaborate"
+        },
+        "\\bnew innovations?\\b",
+        "\\bpast experience\\b",
+        {
+          "pattern": "\\brepeat again\\b",
+          "replace": "repeat"
+        },
+        {
+          "pattern": "\\btrue fact\\b",
+          "replace": "fact"
+        },
+        "\\bunexpected surprise\\b",
+        {
+          "pattern": "\\brevert back\\b",
+          "replace": "revert"
+        },
+        {
+          "pattern": "\\bstill remains\\b",
+          "replace": "remains"
+        },
+        {
+          "pattern": "\\bfew in number\\b",
+          "replace": "few"
+        },
+        {
+          "pattern": "\\bPIN number\\b",
+          "replace": "PIN"
+        }
+      ],
+      "message": "Redundant pair: one of the words already says it (\"end result\" → \"result\")."
+    },
+    {
+      "id": "uncomparables",
+      "category": "style",
+      "severity": "warning",
+      "fix": "agent",
+      "type": "pattern",
+      "max": 0,
+      "patterns": [
+        {
+          "pattern": "\\b(?:very|quite|rather|somewhat|pretty|fairly)\\s+(unique|perfect|universal)\\b",
+          "replace": "\\1"
+        },
+        "\\b(?:extremely|more|most|so|less)\\s+(?:unique|optimal|perfect|infinite|absolute|ideal|universal)\\b",
+        "\\b(?:very|quite|rather|somewhat|pretty|fairly)\\s+(?:optimal|infinite|absolute|ideal)\\b"
+      ],
+      "message": "An absolute can't be graded: drop the qualifier (\"very unique\" → \"unique\")."
+    },
+    {
+      "id": "corporate-speak",
+      "category": "style",
+      "severity": "warning",
+      "fix": "agent",
+      "type": "pattern",
+      "max": 0,
+      "patterns": [
+        "\\bmove the needle\\b",
+        "\\blow[- ]hanging fruit\\b",
+        "\\bcircle back\\b",
+        "\\btouch base\\b",
+        "\\bno[- ]brainer\\b",
+        "\\bat the end of the day\\b",
+        "\\bthink outside the box\\b",
+        "\\bboil the ocean\\b",
+        "\\btake it to the next level\\b",
+        "\\bwin[- ]win\\b",
+        "\\bvalue[- ]add\\b",
+        "\\bbest of breed\\b",
+        "\\bsecret sauce\\b"
+      ],
+      "message": "Corporate catchphrase: say the concrete thing instead."
+    },
+    {
+      "id": "doubled-words",
+      "category": "style",
+      "severity": "warning",
+      "fix": "replace",
+      "type": "pattern",
+      "max": 0,
+      "patterns": [
+        {
+          "pattern": "\\b(?!(?:had|that)\\b)([A-Za-z]+)\\s+\\1\\b",
+          "replace": "\\1"
+        }
+      ],
+      "message": "Repeated word, likely a typo (\"the the\")."
+    },
+    {
+      "id": "hyperbolic-punctuation",
+      "category": "style",
+      "severity": "warning",
+      "fix": "replace",
+      "type": "pattern",
+      "max": 0,
+      "patterns": [
+        {
+          "pattern": "!!+",
+          "replace": "!"
+        },
+        {
+          "pattern": "\\?!",
+          "replace": "?"
+        },
+        {
+          "pattern": "!\\?",
+          "replace": "?"
+        }
+      ],
+      "message": "Stacked punctuation reads as hype: one mark is enough."
+    },
+    {
+      "id": "product-names",
+      "category": "style",
+      "severity": "warning",
+      "fix": "replace",
+      "type": "pattern",
+      "max": 0,
+      "case_sensitive": true,
+      "patterns": [
+        {
+          "pattern": "\\bGithub\\b",
+          "replace": "GitHub"
+        },
+        {
+          "pattern": "\\bGitlab\\b",
+          "replace": "GitLab"
+        },
+        {
+          "pattern": "\\bJavascript\\b",
+          "replace": "JavaScript"
+        },
+        {
+          "pattern": "\\bTypescript\\b",
+          "replace": "TypeScript"
+        },
+        {
+          "pattern": "\\bNode[Jj][Ss]\\b",
+          "replace": "Node.js"
+        },
+        {
+          "pattern": "\\bNodejs\\b",
+          "replace": "Node.js"
+        },
+        {
+          "pattern": "\\bPostgresql\\b",
+          "replace": "PostgreSQL"
+        },
+        {
+          "pattern": "\\bPostgreSql\\b",
+          "replace": "PostgreSQL"
+        },
+        {
+          "pattern": "\\bMysql\\b",
+          "replace": "MySQL"
+        }
+      ],
+      "message": "Spell product names as branded: GitHub, GitLab, JavaScript, TypeScript, Node.js, PostgreSQL, MySQL."
+    },
+    {
+      "id": "emdash-density",
+      "category": "style",
+      "type": "metric",
+      "metric": "emdash_per_1000_words",
+      "max": 5,
+      "message": "Too many em-dashes. Published posts average about 2 per 1,000 words.",
+      "severity": "warning",
+      "fix": "agent"
+    },
+    {
+      "id": "short-sentences",
+      "category": "style",
+      "type": "metric",
+      "metric": "short_sentence_pct",
+      "max": 15,
+      "message": "Too many very short sentences (8 words or fewer). Published posts: 5-12%.",
+      "severity": "warning",
+      "fix": "agent"
+    },
+    {
+      "id": "sentence-length",
+      "category": "style",
+      "type": "metric",
+      "metric": "avg_sentence_words",
+      "min": 17,
+      "message": "Sentences run short. Published posts average 18-26 words per sentence.",
+      "severity": "warning",
+      "fix": "agent"
+    },
+    {
+      "id": "we-voice",
+      "category": "style",
+      "type": "metric",
+      "metric": "we_per_1000_words",
+      "min": 1.5,
+      "message": "The blog speaks as a team: use \"we\" / \"our\". Published posts use it at least 1.9 times per 1,000 words.",
+      "severity": "warning",
+      "fix": "none"
+    },
+    {
+      "id": "concrete-numbers",
+      "category": "style",
+      "type": "metric",
+      "metric": "number_count",
+      "min": 1,
+      "message": "No concrete numbers. Back claims with figures (\"3X faster\", \"50+ linters\").",
+      "severity": "warning",
+      "fix": "none"
+    },
+    {
+      "id": "image-alt-text",
+      "category": "format",
+      "severity": "warning",
+      "fix": "none",
+      "type": "pattern",
+      "max": 0,
+      "patterns": [
+        "!\\[\\s*\\]\\("
+      ],
+      "message": "Image without alt text: describe it inside the brackets, for readers using screen readers."
+    },
+    {
+      "id": "link-text",
+      "category": "format",
+      "severity": "warning",
+      "fix": "none",
+      "type": "pattern",
+      "max": 0,
+      "patterns": [
+        "(?<!!)\\[\\s*(?:click here|here|this link|link|this|more|read more)\\s*\\]\\(",
+        "(?<!!)\\[\\s*\\]\\(",
+        "\\]\\(\\s*\\)"
+      ],
+      "message": "Link text should say where it goes (not \"here\" or \"click here\"), and links need both text and a URL."
+    },
+    {
+      "id": "headings",
+      "category": "format",
+      "severity": "warning",
+      "fix": "none",
+      "type": "headings",
+      "message": "Headings: sections start at ##, one level at a time."
+    }
+  ],
+  "ai_likeness": {
+    "description": "Heuristic 0-100 score of how likely AI-detection tools and readers are to flag the post as machine-written. It measures the surface signals those tools look for; it does not run a language model, so treat it as an estimate, not a detector verdict.",
+    "bands": {
+      "low": 30,
+      "high": 60
+    },
+    "signals": [
+      {
+        "id": "em-dashes",
+        "label": "Em-dash overuse",
+        "metric": "emdash_per_1000_words",
+        "human": 1,
+        "ai": 8,
+        "weight": 2
+      },
+      {
+        "id": "contrast-frames",
+        "label": "\"It isn't X. It's Y.\" frames",
+        "per_1000": true,
+        "human": 0,
+        "ai": 5,
+        "weight": 2,
+        "patterns": [
+          "\\b(isn['’]t|is not|wasn['’]t|aren['’]t|not)\\b[^.;\\n]{0,60}(\\.\\s+It['’]s|;\\s*it['’]s|,\\s*it['’]s|\\s—\\s*it['’]s)\\b"
+        ]
+      },
+      {
+        "id": "ai-vocabulary",
+        "label": "Words detectors associate with AI",
+        "per_1000": true,
+        "human": 1,
+        "ai": 10,
+        "weight": 2,
+        "patterns": [
+          "\\b(delv\\w*|tapestry|landscape|crucial|pivotal|foster\\w*|realm|seamless\\w*|robust|leverag\\w*|navigat\\w*|underscor\\w*|intricate|testament|showcas\\w*|vibrant|elevat\\w*|empower\\w*|unlock\\w*|harness\\w*|streamlin\\w*|comprehensive|meticulous\\w*|paramount|multifaceted|nuanced|holistic|transformative|game.?chang\\w*|cutting.?edge|ever.?evolving|in essence|quietly|fundamentally)\\b"
+        ]
+      },
+      {
+        "id": "staccato",
+        "label": "Choppy very short sentences",
+        "metric": "short_sentence_pct",
+        "human": 8,
+        "ai": 30,
+        "weight": 1.5
+      },
+      {
+        "id": "uniform-rhythm",
+        "label": "Uniform sentence lengths (low burstiness)",
+        "metric": "sentence_length_cv",
+        "human": 0.6,
+        "ai": 0.3,
+        "weight": 1
+      },
+      {
+        "id": "transitions",
+        "label": "Stock transitions (Moreover, Furthermore…)",
+        "per_1000": true,
+        "human": 0,
+        "ai": 5,
+        "weight": 1,
+        "patterns": [
+          "(?:^|[.!?]\\s+)(Moreover|Furthermore|Additionally|In conclusion|Ultimately|Importantly|Notably|In summary|Crucially)\\b"
+        ]
+      },
+      {
+        "id": "triads",
+        "label": "Rule-of-three lists (X, Y, and Z)",
+        "per_1000": true,
+        "human": 4,
+        "ai": 15,
+        "weight": 1,
+        "patterns": [
+          "\\b\\w+(?: \\w+)?, \\w+(?: \\w+)?,? and \\w+"
+        ]
+      },
+      {
+        "id": "reveals",
+        "label": "Question-then-reveal (\"The result? …\")",
+        "per_1000": true,
+        "human": 0,
+        "ai": 4,
+        "weight": 1,
+        "patterns": [
+          "\\b(The result|The answer|The catch|The problem|The fix|The kicker|The twist)\\?",
+          "\\?\\s+[A-Z][^.?!\\n]{0,30}\\.(?=\\s|$)"
+        ]
+      },
+      {
+        "id": "setups",
+        "label": "Setup phrases (\"Here's the thing\")",
+        "per_1000": true,
+        "human": 0,
+        "ai": 3,
+        "weight": 1,
+        "patterns": [
+          "\\bhere['’]s (the thing|the catch|the kicker|the problem|the truth|what|why)\\b",
+          "\\bthe (real|hard|uncomfortable) (truth|part|question)\\b",
+          "\\blet that sink in\\b"
+        ]
+      }
+    ],
+    "min_words": 150
+  },
+  "severities": {
+    "error": "Breaks publishing or display. Fix before publishing.",
+    "warning": "Style or clarity issue measured against the published posts.",
+    "suggestion": "Advisory judgment (AI-likeness, plugins). Consider it; it never counts as a failure."
+  }
+}

@@ -1,0 +1,103 @@
+{
+ "document_id": "fixture",
+ "document_clock": "fixture",
+ "blocks": [
+  {
+   "block_id": "bb5b4135-af10-4d04-8134-a702c86fb785",
+   "parent_block_id": null,
+   "position": 0,
+   "block_type": "p",
+   "attrs": {},
+   "text": "import Chart from \"../components/Chart.astro\";",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "84d3b962-2ef1-4124-b1fa-140cf38bf785",
+   "parent_block_id": null,
+   "position": 1,
+   "block_type": "p",
+   "attrs": {},
+   "text": "A paragraph that wraps onto a second line with inline code and a click here link.",
+   "marks": [
+    {
+     "start": 47,
+     "end": 58,
+     "marks": {
+      "code": true
+     }
+    }
+   ],
+   "links": [
+    {
+     "start": 65,
+     "end": 75,
+     "url": "https://example.com/x"
+    }
+   ]
+  },
+  {
+   "block_id": "3313db31-9763-49aa-9030-b2f9b9f5fe1e",
+   "parent_block_id": null,
+   "position": 2,
+   "block_type": "p",
+   "attrs": {},
+   "text": "<Chart data={[1, 2]} />",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "b74e6f57-bce8-4ca9-8d72-955423753aff",
+   "parent_block_id": null,
+   "position": 3,
+   "block_type": "p",
+   "attrs": {
+    "indent": 1,
+    "listStyleType": "disc"
+   },
+   "text": "Bold lead. Item with Github in it.",
+   "marks": [
+    {
+     "start": 0,
+     "end": 10,
+     "marks": {
+      "bold": true
+     }
+    }
+   ],
+   "links": []
+  },
+  {
+   "block_id": "35d23fd5-18d5-4afd-a04e-03bcf465c2f0",
+   "parent_block_id": null,
+   "position": 4,
+   "block_type": "code_block",
+   "attrs": {
+    "lang": "bash"
+   },
+   "text": "",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "49cc4b27-7770-41e6-a8d6-049a7ade064c",
+   "parent_block_id": "35d23fd5-18d5-4afd-a04e-03bcf465c2f0",
+   "position": 0,
+   "block_type": "code_line",
+   "attrs": {},
+   "text": "echo hi",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "1c0dda82-f36d-475a-972e-9c07b8735569",
+   "parent_block_id": null,
+   "position": 5,
+   "block_type": "blockquote",
+   "attrs": {},
+   "text": "A quote line — with a dash.",
+   "marks": [],
+   "links": []
+  }
+ ]
+}

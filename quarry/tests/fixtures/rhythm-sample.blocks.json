@@ -1,0 +1,96 @@
+{
+ "document_id": "fixture",
+ "document_clock": "fixture",
+ "blocks": [
+  {
+   "block_id": "13c2619d-41fb-4512-8b13-efc68ca34d96",
+   "parent_block_id": null,
+   "position": 0,
+   "block_type": "p",
+   "attrs": {},
+   "text": "Most teams treat a flaky test as a bug in the test. Someone reruns the job, the build goes green, and the failure is forgotten until the next time it shows up in a pull request that has nothing to do with it.",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "856ad4d1-1ec2-4851-8987-59bed96a4d68",
+   "parent_block_id": null,
+   "position": 1,
+   "block_type": "p",
+   "attrs": {},
+   "text": "The pattern is common. It is also expensive. Every rerun costs a few minutes of runner time and, more importantly, a few minutes of a developer's attention while they wait to find out whether their change broke something.",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "719868d3-faeb-49c2-8658-53ed1cad258f",
+   "parent_block_id": null,
+   "position": 2,
+   "block_type": "h2",
+   "attrs": {},
+   "text": "Where the flakes come from",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "cb67c01f-979d-4189-b4a9-e1f4fac9d731",
+   "parent_block_id": null,
+   "position": 3,
+   "block_type": "p",
+   "attrs": {},
+   "text": "Our test suite has around four thousand tests — unit, integration, and a handful of end-to-end checks — and the flaky ones cluster in a few places. Tests that share a database without resetting it. Tests that depend on the clock. Tests that assume the network is fast.",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "95b0fcd2-9124-45ee-918b-15b06326cf41",
+   "parent_block_id": null,
+   "position": 4,
+   "block_type": "p",
+   "attrs": {},
+   "text": "None of these are hard to fix once you know where to look. Finding them is what takes time. A test that fails one run in fifty leaves very little evidence behind — a stack trace, maybe, and a timestamp.",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "2f289211-8d69-42f1-837f-14342e0317f8",
+   "parent_block_id": null,
+   "position": 5,
+   "block_type": "h2",
+   "attrs": {},
+   "text": "What we changed",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "ebac49a2-75f9-448b-96c8-f08357b66d5a",
+   "parent_block_id": null,
+   "position": 6,
+   "block_type": "p",
+   "attrs": {},
+   "text": "We started recording every test result with the commit, the runner, and the time it ran. After two weeks the picture was clear: twelve tests accounted for most of the reruns, and nine of them touched the same shared fixture.",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "17667c95-a191-44ee-b71e-c65858f84d49",
+   "parent_block_id": null,
+   "position": 7,
+   "block_type": "p",
+   "attrs": {},
+   "text": "Fixing that fixture took an afternoon. The reruns dropped by more than half. The remaining flakes are rarer now, and each one gets a ticket the first time it appears instead of the fifth.",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "de6201b2-25fe-4fab-80c1-1e90f944845d",
+   "parent_block_id": null,
+   "position": 8,
+   "block_type": "p",
+   "attrs": {},
+   "text": "If your reruns keep climbing, start with the data. The tests will tell you where they hurt.",
+   "marks": [],
+   "links": []
+  }
+ ]
+}

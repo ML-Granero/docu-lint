@@ -1,0 +1,21 @@
+---
+title: Three Ways to Speed Up CI
+publishDate: 2026-02-01
+author: Test Author
+description: A short sample post for the lint tests.
+---
+
+Continuous integration gets slower as a codebase grows, and the slowdown usually comes from a few predictable places that teams can fix one at a time.
+
+## Cache what doesn't change
+
+Dependencies rarely change between runs, so caching them saves minutes on every build. We cache the package directory keyed by the lockfile, which keeps the cache correct without any manual invalidation.
+
+## Run only what changed
+
+- **Split the suite** by package, so a change in one package runs only its tests and the tests of packages that depend on it.
+- **Skip documentation-only changes**, which don't need the full test suite to merge safely.
+
+## Measure before tuning
+
+We record how long each step takes on every run, and we only tune the steps that have grown over the last month.

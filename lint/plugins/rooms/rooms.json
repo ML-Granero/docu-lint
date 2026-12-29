@@ -1,0 +1,617 @@
+{
+  "product": "Acme",
+  "domain": "example.com",
+  "description": "Signals and thresholds for the Rooms plugin. Each family belongs to one Room, has a weight, and a list of case-insensitive regex patterns. A paragraph is shared among the Rooms in proportion to its weighted matches (at most max_hits_per_family per family per paragraph). A paragraph counts fully once it reaches full_weight_points, and proportionally less below that, so a single weak match can't define a paragraph.",
+  "max_hits_per_family": 3,
+  "full_weight_points": 4,
+  "levels": {
+    "min_words": 150,
+    "min_coverage": 30,
+    "focused": 85,
+    "mostly": 70,
+    "leaning": 50,
+    "min_gap": 15,
+    "split_min_share": 25
+  },
+  "room_names": {
+    "1": "the industry shift",
+    "2": "the stakes for teams",
+    "3": "the product"
+  },
+  "families": [
+    {
+      "id": "r1-change",
+      "room": 1,
+      "weight": 2,
+      "label": "change over time",
+      "patterns": [
+        "\\bused to\\b",
+        "\\bno longer\\b",
+        "\\banymore\\b",
+        "\\buntil recently\\b",
+        "\\bhas (?:changed|shifted)\\b",
+        "\\bis (?:changing|shifting)\\b",
+        "\\bthe old way\\b",
+        "\\bshift(?:s|ed|ing)?\\b",
+        "\\bnew normal\\b",
+        "\\bbefore (?:AI|LLMs|agents)\\b"
+      ]
+    },
+    {
+      "id": "r1-now",
+      "room": 1,
+      "weight": 1,
+      "label": "now markers",
+      "patterns": [
+        "\\btoday\\b",
+        "\\bthis year\\b",
+        "\\bin 20[2-3]\\d\\b",
+        "\\bover the (?:past|last) (?:few|several|\\d+) (?:years|months)\\b",
+        "\\bnow that\\b",
+        "\\bthese days\\b",
+        "\\bin recent (?:years|months)\\b"
+      ]
+    },
+    {
+      "id": "r1-trend",
+      "room": 1,
+      "weight": 2,
+      "label": "trends",
+      "patterns": [
+        "\\bgrow(?:ing|th)\\b",
+        "\\baccelerat(?:e|es|ing)\\b",
+        "\\bris(?:e|es|ing)\\b",
+        "\\bexplod(?:e|es|ing)\\b",
+        "\\bexplosion\\b",
+        "\\bdoubl(?:e|es|ing)\\b",
+        "\\bdeclin(?:e|es|ing)\\b",
+        "\\bsurg(?:e|es|ing)\\b",
+        "\\bat scale\\b"
+      ]
+    },
+    {
+      "id": "r1-data",
+      "room": 1,
+      "weight": 2,
+      "label": "industry data",
+      "patterns": [
+        "\\b\\d+(?:\\.\\d+)?\\s?%\\s(?:of\\s)?(?:developers|engineers|teams|companies|organizations|code|pull requests|PRs)\\b",
+        "\\b\\d+x (?:more|faster|increase)\\b",
+        "\\bmillions? of\\b",
+        "\\bbillions? of\\b"
+      ]
+    },
+    {
+      "id": "r1-sources",
+      "room": 1,
+      "weight": 2,
+      "label": "outside sources",
+      "patterns": [
+        "\\baccording to\\b",
+        "\\ba (?:recent )?(?:study|survey|report|paper)\\b",
+        "\\bresearch (?:shows|found|suggests)\\b",
+        "\\bdata (?:shows|from)\\b",
+        "\\bgartner\\b",
+        "\\bstack overflow survey\\b",
+        "\\bDORA\\b"
+      ],
+      "special": "external_link"
+    },
+    {
+      "id": "r1-industry",
+      "room": 1,
+      "weight": 1,
+      "label": "the industry as the subject",
+      "patterns": [
+        "\\b(?:most|many|all|every) (?:developers|engineers|engineering teams|teams|companies)\\b",
+        "\\bthe (?:software )?industry\\b",
+        "\\bengineering (?:teams|organizations|leaders)\\b",
+        "\\bsoftware development\\b"
+      ]
+    },
+    {
+      "id": "r1-forces",
+      "room": 1,
+      "weight": 2,
+      "label": "forces reshaping software",
+      "patterns": [
+        "\\bAI[- ](?:generated|written|assisted|coding|agents?|tools?)\\b",
+        "\\bcoding (?:agents?|assistants?)\\b",
+        "\\bLLMs?\\b",
+        "\\blarge language models?\\b",
+        "\\bvibe[- ]coding\\b",
+        "\\bdeploy(?:ment)? frequency\\b",
+        "\\bcontinuous (?:delivery|deployment)\\b",
+        "\\bopen[- ]source\\b",
+        "\\bregulat(?:ion|ory)\\b",
+        "\\bmachine[- ]generated\\b",
+        "\\bfaster than (?:humans|people|teams|anyone|we) can\\b",
+        "\\bvolume of (?:code|pull requests|PRs|changes)\\b"
+      ]
+    },
+    {
+      "id": "r1-why-now",
+      "room": 1,
+      "weight": 2,
+      "label": "why-now framing",
+      "patterns": [
+        "\\bwhy now\\b",
+        "\\bfor the first time\\b",
+        "\\bwhat changed\\b",
+        "\\bwhat's different now\\b",
+        "\\bthe new bottleneck\\b"
+      ]
+    },
+    {
+      "id": "r1-behavior",
+      "room": 1,
+      "weight": 2,
+      "label": "behavior change",
+      "patterns": [
+        "\\bincreasingly\\b",
+        "\\bmore and more\\b",
+        "\\b(?:teams|developers|companies) are (?:starting|beginning) to\\b",
+        "\\bhas become\\b",
+        "\\bis becoming\\b"
+      ]
+    },
+    {
+      "id": "r1-external-products",
+      "room": 1,
+      "weight": 1,
+      "label": "outside products and events",
+      "patterns": [
+        "\\bcopilot\\b",
+        "\\bchatgpt\\b",
+        "\\bclaude\\b",
+        "\\bcursor\\b",
+        "\\bgemini\\b",
+        "\\bopenai\\b",
+        "\\banthropic\\b",
+        "\\bdevin\\b"
+      ]
+    },
+    {
+      "id": "r1-questions",
+      "room": 1,
+      "weight": 1,
+      "label": "big-picture questions",
+      "patterns": [
+        "\\b(?:how|what|why) (?:do|does|should|will|can) (?:teams|developers|engineers|we|the industry|companies)\\b[^?\\n]{0,80}\\?"
+      ]
+    },
+    {
+      "id": "r1-worldview",
+      "room": 1,
+      "weight": 2,
+      "label": "worldview statements",
+      "patterns": [
+        "\\bthe bottleneck (?:is|has)\\b",
+        "\\bthe real problem\\b",
+        "\\bwhat matters now\\b",
+        "\\bthe question (?:is|isn't)\\b",
+        "\\bthe hard part\\b"
+      ]
+    },
+    {
+      "id": "r2-compare",
+      "room": 2,
+      "weight": 2,
+      "label": "comparisons",
+      "patterns": [
+        "\\bteams (?:that|who)\\b[^.\\n]{0,80}\\b(?:while|whereas|but)\\b",
+        "\\bvs\\.?\\s",
+        "\\bversus\\b",
+        "\\bcompared (?:to|with)\\b",
+        "\\bunlike\\b",
+        "\\bon the other hand\\b"
+      ]
+    },
+    {
+      "id": "r2-winners",
+      "room": 2,
+      "weight": 2,
+      "label": "winners and losers",
+      "patterns": [
+        "\\bfall(?:ing)? behind\\b",
+        "\\bget(?:ting)? ahead\\b",
+        "\\bleft behind\\b",
+        "\\boutpac(?:e|es|ing)\\b",
+        "\\b(?:competitive )?advantage\\b",
+        "\\bwinners?\\b",
+        "\\blosers?\\b",
+        "\\bthriv(?:e|ing)\\b",
+        "\\bstruggl(?:e|es|ing)\\b"
+      ]
+    },
+    {
+      "id": "r2-cost",
+      "room": 2,
+      "weight": 2,
+      "label": "cost and risk",
+      "patterns": [
+        "\\bcosts?\\b",
+        "\\bcostly\\b",
+        "\\bexpensive\\b",
+        "\\brisks?\\b",
+        "\\boutages?\\b",
+        "\\bincidents?\\b",
+        "\\bbreach(?:es)?\\b",
+        "\\bdowntime\\b",
+        "\\btechnical debt\\b",
+        "\\bwasted?\\b",
+        "\\bregressions?\\b",
+        "\\bbugs? (?:in|reach(?:es|ing)?) production\\b",
+        "\\bslow(?:s|er|ing)? (?:down|teams|delivery)\\b"
+      ]
+    },
+    {
+      "id": "r2-consequences",
+      "room": 2,
+      "weight": 1,
+      "label": "consequences",
+      "patterns": [
+        "\\bas a result\\b",
+        "\\bwhich means\\b",
+        "\\bleads? to\\b",
+        "\\bif you don't\\b",
+        "\\bthe result is\\b",
+        "\\bends up\\b",
+        "\\bat the expense of\\b"
+      ]
+    },
+    {
+      "id": "r2-companies",
+      "room": 2,
+      "weight": 2,
+      "label": "named companies",
+      "patterns": [
+        "\\b(?:google|microsoft|amazon|meta|netflix|shopify|stripe|github|gitlab|uber|airbnb|spotify|salesforce|atlassian|datadog|cloudflare|crowdstrike|knight capital)\\b"
+      ]
+    },
+    {
+      "id": "r2-story",
+      "room": 2,
+      "weight": 2,
+      "label": "stories and examples",
+      "patterns": [
+        "\\bone team\\b",
+        "\\ba (?:customer|team|company|startup) (?:we|that|who)\\b",
+        "\\bwe (?:talked|spoke) (?:to|with)\\b",
+        "\\bfor example\\b",
+        "\\bfor instance\\b",
+        "\\bconsider\\b",
+        "\\bimagine\\b",
+        "\\bcase study\\b"
+      ]
+    },
+    {
+      "id": "r2-quotes",
+      "room": 2,
+      "weight": 1,
+      "label": "quotes",
+      "patterns": [
+        "^\\s*>\\s*\\S",
+        "[\"“][^\"”\\n]{25,}[\"”]"
+      ]
+    },
+    {
+      "id": "r2-before-after",
+      "room": 2,
+      "weight": 2,
+      "label": "before and after",
+      "patterns": [
+        "\\bwent from\\b[^.\\n]{0,40}\\bto\\b",
+        "\\bbefore and after\\b",
+        "\\bafter (?:adopting|switching|moving)\\b"
+      ]
+    },
+    {
+      "id": "r2-outcomes",
+      "room": 2,
+      "weight": 1,
+      "label": "outcome figures",
+      "patterns": [
+        "\\b\\d+\\s?(?:hours|days|weeks)\\b",
+        "\\b(?:reduced|cut|increased|improved|saved)\\b[^.\\n]{0,30}\\b\\d+",
+        "\\b\\d+\\s?% (?:fewer|more|less)\\b"
+      ]
+    },
+    {
+      "id": "r2-stakes-questions",
+      "room": 2,
+      "weight": 2,
+      "label": "stakes questions",
+      "patterns": [
+        "\\bwhat happens when\\b",
+        "\\bwhat does it cost\\b",
+        "\\bwhat's at stake\\b",
+        "\\bwho pays\\b"
+      ]
+    },
+    {
+      "id": "r2-urgency",
+      "room": 2,
+      "weight": 2,
+      "label": "urgency",
+      "patterns": [
+        "\\bcan't afford\\b",
+        "\\bno longer optional\\b",
+        "\\bcan no longer\\b",
+        "\\bbefore it's too late\\b",
+        "\\bthe stakes\\b"
+      ]
+    },
+    {
+      "id": "r2-approaches",
+      "room": 2,
+      "weight": 1,
+      "label": "how different teams respond",
+      "patterns": [
+        "\\bsome teams\\b",
+        "\\bother teams\\b",
+        "\\bthe best teams\\b",
+        "\\bhigh-performing teams\\b",
+        "\\bmost teams\\b[^.\\n]{0,40}\\b(?:but|while)\\b"
+      ]
+    },
+    {
+      "id": "r3-product",
+      "room": 3,
+      "weight": 2,
+      "label": "the product by name",
+      "patterns": [
+        "\\b{product}\\b"
+      ]
+    },
+    {
+      "id": "r3-links",
+      "room": 3,
+      "weight": 2,
+      "label": "links to the product",
+      "patterns": [
+        "https?://(?:www\\.|docs\\.)?{domain}\\b",
+        "utm_source=blog"
+      ]
+    },
+    {
+      "id": "r3-code",
+      "room": 3,
+      "weight": 2,
+      "label": "commands and code",
+      "patterns": [
+        "`{product} [a-z]+",
+        "\\b{product}\\.toml\\b",
+        "`[^`\\n]*\\.(?:toml|yml|yaml|json)`"
+      ],
+      "special": "code_block"
+    },
+    {
+      "id": "r3-features",
+      "room": 3,
+      "weight": 1,
+      "label": "product features",
+      "patterns": [
+        "\\bplugins?\\b",
+        "\\bcode coverage\\b",
+        "\\bmaintainability\\b",
+        "\\bcode smells?\\b",
+        "\\bduplication\\b",
+        "\\bauto-?format(?:ting|ter|s)?\\b",
+        "\\bquality gates?\\b",
+        "\\blinters?\\b",
+        "\\bgit-aware\\b",
+        "\\bdashboard\\b",
+        "\\bPR comments?\\b"
+      ]
+    },
+    {
+      "id": "r3-shipping",
+      "room": 3,
+      "weight": 2,
+      "label": "shipping announcements",
+      "patterns": [
+        "\\bwe(?:'ve| have)? (?:built|launched|shipped|released|added|introduced)\\b",
+        "\\bintroducing\\b",
+        "\\bnow available\\b",
+        "\\bbeta\\b",
+        "\\bwe're (?:excited|proud|thrilled)\\b",
+        "\\btoday,? we\\b",
+        "\\bnew feature\\b",
+        "\\bcertifi(?:ed|cation)\\b",
+        "\\bSOC ?2\\b",
+        "\\bcompliance\\b",
+        "\\baudit(?:ed|ors?)?\\b",
+        "\\btrust center\\b",
+        "\\bsecurity (?:program|posture|practices)\\b"
+      ]
+    },
+    {
+      "id": "r3-howto",
+      "room": 3,
+      "weight": 2,
+      "label": "how-to steps",
+      "patterns": [
+        "^\\s*\\d+\\.\\s",
+        "\\bstep \\d\\b",
+        "\\bto get started\\b",
+        "\\binstall(?:ing|ation)?\\b",
+        "\\bset(?:ting)? up\\b",
+        "\\bconfigur(?:e|ing|ation)\\b"
+      ]
+    },
+    {
+      "id": "r3-cta",
+      "room": 3,
+      "weight": 2,
+      "label": "calls to action",
+      "patterns": [
+        "\\btry (?:it|{product}|out)\\b",
+        "\\bsign up\\b",
+        "\\bget started\\b",
+        "\\bdownload\\b",
+        "\\bbook a demo\\b",
+        "\\bjoin (?:the|our)\\b",
+        "\\bcheck out\\b",
+        "\\bgive it a (?:try|spin)\\b"
+      ]
+    },
+    {
+      "id": "r3-benchmarks",
+      "room": 3,
+      "weight": 1,
+      "label": "product benchmarks",
+      "patterns": [
+        "\\b\\d+(?:\\.\\d+)?\\s?[xX]\\+? faster\\b",
+        "\\b\\d+(?:\\.\\d+)?\\s?(?:ms|seconds|secs)\\b",
+        "\\bbenchmarks?\\b"
+      ]
+    },
+    {
+      "id": "r3-pricing",
+      "room": 3,
+      "weight": 1,
+      "label": "pricing and licensing",
+      "patterns": [
+        "\\bpricing\\b",
+        "\\bfree (?:tier|plan|for)\\b",
+        "\\bpaid plans?\\b",
+        "\\blicens(?:e|ed|ing)\\b",
+        "\\bper[- ]seat\\b"
+      ]
+    },
+    {
+      "id": "r3-bridge",
+      "room": 3,
+      "weight": 2,
+      "label": "what a good solution needs",
+      "patterns": [
+        "\\byou need a (?:tool|way|system) that\\b",
+        "\\ba good (?:solution|tool) (?:should|must|needs)\\b",
+        "\\bwhat (?:teams|you) need is\\b",
+        "\\bthe right (?:tool|approach) (?:should|must)\\b"
+      ]
+    },
+    {
+      "id": "r3-images",
+      "room": 3,
+      "weight": 1,
+      "label": "product images",
+      "patterns": [
+        "!\\[[^\\]]*\\]\\([^)]+\\)",
+        "<img\\b"
+      ]
+    },
+    {
+      "id": "r3-imperative",
+      "room": 3,
+      "weight": 1,
+      "label": "instructions",
+      "patterns": [
+        "^\\s*(?:[-*]\\s+|\\d+\\.\\s+)?(?:Add|Run|Open|Install|Create|Configure|Enable|Click|Copy|Paste|Navigate|Select)\\b"
+      ]
+    }
+  ],
+  "purpose": {
+    "1": "Looks like you're describing a change in the industry, for a wide audience",
+    "2": "Looks like you're showing what's at stake for teams",
+    "3": "Looks like you're presenting {brand} or a feature to people who might use it"
+  },
+  "minor": {
+    "1": "If this is meant for existing users, add a short section on what the change means for them in {brand}.",
+    "2": "If this is meant as a product post, show how {brand} helps the winning side, with a practical example.",
+    "3": "If this is meant for a wider audience than your users, lead with the industry change and move the product details to the end."
+  },
+  "checks": {
+    "1": [
+      {
+        "id": "evidence",
+        "families": [
+          "r1-data",
+          "r1-sources"
+        ],
+        "min": 1,
+        "message": "Back the shift with evidence: a figure or a link to an outside source."
+      },
+      {
+        "id": "shift",
+        "families": [
+          "r1-change",
+          "r1-trend",
+          "r1-behavior",
+          "r1-why-now"
+        ],
+        "min": 2,
+        "message": "Make the change explicit: what used to be true, and what is true now."
+      },
+      {
+        "id": "no-early-pitch",
+        "type": "product_after",
+        "percent": 25,
+        "message": "{brand} appears in the first quarter of the post. Let the shift land before mentioning the product, or leave it out."
+      }
+    ],
+    "2": [
+      {
+        "id": "comparison",
+        "families": [
+          "r2-compare",
+          "r2-approaches",
+          "r2-before-after"
+        ],
+        "min": 1,
+        "message": "Contrast who wins and who loses: teams that adapt vs. teams that don't."
+      },
+      {
+        "id": "example",
+        "families": [
+          "r2-companies",
+          "r2-story",
+          "r2-quotes"
+        ],
+        "min": 1,
+        "message": "Add a concrete example: a named company, a team's story, or a quote."
+      },
+      {
+        "id": "stakes",
+        "families": [
+          "r2-cost",
+          "r2-winners",
+          "r2-urgency"
+        ],
+        "min": 2,
+        "message": "Spell out the stakes: what it costs, or what goes wrong, when teams don't adapt."
+      }
+    ],
+    "3": [
+      {
+        "id": "problem-first",
+        "type": "product_not_first",
+        "message": "{brand} appears in the first paragraph. Open with the problem, then introduce the product."
+      },
+      {
+        "id": "practical",
+        "families": [
+          "r3-code",
+          "r3-howto",
+          "r3-images"
+        ],
+        "min": 1,
+        "message": "Show it in practice: a command, a config snippet, steps, or a screenshot."
+      },
+      {
+        "id": "bridge",
+        "families": [
+          "r3-bridge"
+        ],
+        "min": 1,
+        "message": "Before revealing the feature, say what a good solution needs, so the product answers it."
+      },
+      {
+        "id": "tracking-link",
+        "type": "tracking_link",
+        "message": "End with one clear call to action linking to https://{host}?utm_source=blog&utm_content={slug}."
+      }
+    ]
+  }
+}

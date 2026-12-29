@@ -1,0 +1,94 @@
+{
+ "document_id": "fixture",
+ "document_clock": "fixture",
+ "blocks": [
+  {
+   "block_id": "2bb4e703-d1b7-4f8e-a08f-895b0dcfa3a9",
+   "parent_block_id": null,
+   "position": 0,
+   "block_type": "p",
+   "attrs": {},
+   "text": "In today's world, teams ship on Github. Our end result was very unique — and Github noticed it too. It might potentially break, but we use Github in code and it stays.",
+   "marks": [
+    {
+     "start": 139,
+     "end": 145,
+     "marks": {
+      "code": true
+     }
+    }
+   ],
+   "links": []
+  },
+  {
+   "block_id": "79acf637-76cf-44a4-99d1-883051b02ba3",
+   "parent_block_id": null,
+   "position": 1,
+   "block_type": "h2",
+   "attrs": {},
+   "text": "Here's the thing about the the tests",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "3e414ca7-50cb-4a29-b059-00d2667c7572",
+   "parent_block_id": null,
+   "position": 2,
+   "block_type": "p",
+   "attrs": {
+    "indent": 1,
+    "listStyleType": "disc"
+   },
+   "text": "Github first. The final outcome was a paradigm shift.",
+   "marks": [
+    {
+     "start": 0,
+     "end": 13,
+     "marks": {
+      "bold": true
+     }
+    }
+   ],
+   "links": []
+  },
+  {
+   "block_id": "3f439b0a-1a4c-4e62-937a-af565bc4618d",
+   "parent_block_id": null,
+   "position": 3,
+   "block_type": "p",
+   "attrs": {
+    "indent": 1,
+    "listStyleType": "disc"
+   },
+   "text": "Plain item: we circle back on Javascript every week!!",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "802b78e6-a721-4c38-9d6a-d107abd60480",
+   "parent_block_id": null,
+   "position": 4,
+   "block_type": "p",
+   "attrs": {},
+   "text": "Isn't it slow? It's a revolutionary change. Read click here now.",
+   "marks": [],
+   "links": [
+    {
+     "start": 49,
+     "end": 59,
+     "url": "https://example.com/github"
+    }
+   ]
+  },
+  {
+   "block_id": "863dc74d-cebb-4884-b714-545b8ef041d5",
+   "parent_block_id": null,
+   "position": 5,
+   "block_type": "p",
+   "attrs": {},
+   "text": "It could be argued that this is fine — mostly — and we move the needle on Github again.",
+   "marks": [],
+   "links": []
+  }
+ ]
+}

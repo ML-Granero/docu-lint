@@ -1,0 +1,8 @@
+{
+  "drafts_dir": "drafts",
+  "content_dir": "content/blog",
+  "public_dir": "public",
+  "published_ref": "origin/main",
+  "clone_candidates": ["../website"],
+  "plugins": {"rooms": {"enabled": true}}
+}

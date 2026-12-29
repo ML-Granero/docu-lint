@@ -1,0 +1,108 @@
+{
+ "document_id": "fixture",
+ "document_clock": "fixture",
+ "blocks": [
+  {
+   "block_id": "e60c5021-f3f3-4160-972b-efb7aa0e504b",
+   "parent_block_id": null,
+   "position": 0,
+   "block_type": "p",
+   "attrs": {},
+   "text": "Continuous integration gets slower as a codebase grows, and the slowdown usually comes from a few predictable places that teams can fix one at a time.",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "381fbe3f-0c56-4c4e-ada2-d2a7be3db362",
+   "parent_block_id": null,
+   "position": 1,
+   "block_type": "h2",
+   "attrs": {},
+   "text": "Cache what doesn't change",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "b5f1d739-649c-4fe9-a7fe-46b29ab6a742",
+   "parent_block_id": null,
+   "position": 2,
+   "block_type": "p",
+   "attrs": {},
+   "text": "Dependencies rarely change between runs, so caching them saves minutes on every build. We cache the package directory keyed by the lockfile, which keeps the cache correct without any manual invalidation.",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "a82c8494-29e4-4d7e-859b-2f8b831c2fa7",
+   "parent_block_id": null,
+   "position": 3,
+   "block_type": "h2",
+   "attrs": {},
+   "text": "Run only what changed",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "d6c8bbd6-91ed-4108-b915-53e68f4e70af",
+   "parent_block_id": null,
+   "position": 4,
+   "block_type": "p",
+   "attrs": {
+    "indent": 1,
+    "listStyleType": "disc"
+   },
+   "text": "Split the suite by package, so a change in one package runs only its tests and the tests of packages that depend on it.",
+   "marks": [
+    {
+     "start": 0,
+     "end": 15,
+     "marks": {
+      "bold": true
+     }
+    }
+   ],
+   "links": []
+  },
+  {
+   "block_id": "21d053ad-b5c7-4a13-8d62-6ca9d887b279",
+   "parent_block_id": null,
+   "position": 5,
+   "block_type": "p",
+   "attrs": {
+    "indent": 1,
+    "listStyleType": "disc"
+   },
+   "text": "Skip documentation-only changes, which don't need the full test suite to merge safely.",
+   "marks": [
+    {
+     "start": 0,
+     "end": 31,
+     "marks": {
+      "bold": true
+     }
+    }
+   ],
+   "links": []
+  },
+  {
+   "block_id": "1b849a2a-66bc-4561-8f04-a7e6fac889b0",
+   "parent_block_id": null,
+   "position": 6,
+   "block_type": "h2",
+   "attrs": {},
+   "text": "Measure before tuning",
+   "marks": [],
+   "links": []
+  },
+  {
+   "block_id": "319634db-cc17-4acb-89ff-c7f1da988ee6",
+   "parent_block_id": null,
+   "position": 7,
+   "block_type": "p",
+   "attrs": {},
+   "text": "We record how long each step takes on every run, and we only tune the steps that have grown over the last month.",
+   "marks": [],
+   "links": []
+  }
+ ]
+}

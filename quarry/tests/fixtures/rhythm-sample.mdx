@@ -1,0 +1,24 @@
+---
+title: Flaky Tests Are a Scheduling Problem
+publishDate: 2026-01-15
+author: Test Author
+description: A sample post for the lint tests, with em-dashes and short sentences but no AI-sounding phrases.
+---
+
+Most teams treat a flaky test as a bug in the test. Someone reruns the job, the build goes green, and the failure is forgotten until the next time it shows up in a pull request that has nothing to do with it.
+
+The pattern is common. It is also expensive. Every rerun costs a few minutes of runner time and, more importantly, a few minutes of a developer's attention while they wait to find out whether their change broke something.
+
+## Where the flakes come from
+
+Our test suite has around four thousand tests — unit, integration, and a handful of end-to-end checks — and the flaky ones cluster in a few places. Tests that share a database without resetting it. Tests that depend on the clock. Tests that assume the network is fast.
+
+None of these are hard to fix once you know where to look. Finding them is what takes time. A test that fails one run in fifty leaves very little evidence behind — a stack trace, maybe, and a timestamp.
+
+## What we changed
+
+We started recording every test result with the commit, the runner, and the time it ran. After two weeks the picture was clear: twelve tests accounted for most of the reruns, and nine of them touched the same shared fixture.
+
+Fixing that fixture took an afternoon. The reruns dropped by more than half. The remaining flakes are rarer now, and each one gets a ticket the first time it appears instead of the fifth.
+
+If your reruns keep climbing, start with the data. The tests will tell you where they hurt.

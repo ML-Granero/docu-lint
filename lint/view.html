@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog Lint</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #3b5bdb; --bad: #c92a2a; --bad-bg: #fff0f0;
+    --good: #2b8a3e; --good-bg: #ebfbee; --warn: #b7791f; --warn-bg: #fff6db;
+    --room1: #3b5bdb; --room2: #9c36b5; --room3: #0c8599; --skip: #8a8a84; --mark: #ffe8a3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --panel: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #748ffc; --bad: #ff8787; --bad-bg: #3a1d1d;
+      --good: #69db7c; --good-bg: #1b3322; --warn: #f5c451; --warn-bg: #3a2f14;
+      --room1: #4c6ef5; --room2: #ae3ec9; --room3: #1098ad; --skip: #77776f; --mark: #6b5310;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 20px;
+           border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0; }
+  nav button { background: none; border: 0; padding: 6px 10px; font: inherit; color: var(--muted);
+               cursor: pointer; border-radius: 6px; }
+  nav button.on { color: var(--text); background: var(--bg); font-weight: 600; }
+  main { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 53px); }
+  aside { border-right: 1px solid var(--line); padding: 12px; background: var(--panel); }
+  aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 4px 8px 8px; }
+  aside button { display: block; width: 100%; text-align: left; background: none; border: 0;
+                 padding: 8px; border-radius: 6px; font: inherit; color: var(--text); cursor: pointer;
+                 overflow-wrap: anywhere; }
+  aside button.on { background: var(--bg); font-weight: 600; }
+  aside h2 + .list, aside h2 + form { margin-bottom: 18px; }
+  .pr-form { display: flex; gap: 6px; margin: 0 8px 8px; }
+  .pr-form input { flex: 1; min-width: 0; font: inherit; padding: 6px 8px; border-radius: 6px;
+                   border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  .pr-form .btn { display: inline-block; width: auto; padding: 6px 10px; }
+  .pr-meta { font-size: 13px; margin: 0 8px 6px; } .pr-meta a { color: var(--accent); }
+  section { padding: 20px; min-width: 0; }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .btn { padding: 7px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel);
+         color: var(--text); font: inherit; cursor: pointer; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .fix-wrap { position: relative; display: inline-block; }
+  .fix-btn.sent, .fix-btn.sent:disabled { opacity: 1; background: var(--bg); color: var(--muted); border-style: dashed; cursor: default; }
+  .fix-btn.sent .spark { display: inline-block; animation: spark 1.2s ease-out 1; }
+  @keyframes spark { 0% { transform: scale(.6) rotate(-20deg); opacity: .3; } 50% { transform: scale(1.35) rotate(10deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+  .stale { margin: 0; padding: 8px 16px; background: var(--warn-bg); border-bottom: 1px solid var(--warn);
+           font-size: 13px; }
+  .fix-tip { position: absolute; top: calc(100% + 8px); left: 0; z-index: 10; width: 380px; padding: 12px 14px;
+             border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text);
+             box-shadow: 0 6px 24px rgba(0,0,0,.15); font-size: 13px; line-height: 1.45; }
+  .fix-tip::before { content: ""; position: absolute; top: -6px; left: 18px; width: 10px; height: 10px;
+                     background: var(--panel); border-left: 1px solid var(--line); border-top: 1px solid var(--line);
+                     transform: rotate(45deg); }
+  .fix-tip strong { display: block; margin-bottom: 4px; }
+  .fix-tip details { margin-top: 8px; color: var(--muted); }
+  .fix-tip code { display: block; margin-top: 6px; padding: 6px 8px; border-radius: 6px; background: var(--bg);
+                  white-space: pre-wrap; word-break: break-all; font-size: 12px; color: var(--text); }
+  .fix-tip .close { position: absolute; top: 6px; right: 8px; border: 0; background: none; color: var(--muted);
+                    font-size: 16px; cursor: pointer; }
+  select { font: inherit; padding: 6px; border-radius: 6px; border: 1px solid var(--line);
+           background: var(--panel); color: var(--text); }
+  .muted { color: var(--muted); font-size: 13px; }
+  .scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .score { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .score b { font-size: 22px; display: block; }
+  .score.none b { color: var(--muted); }
+  .score.green b { color: var(--good); } .score.yellow b { color: var(--warn); } .score.red b { color: var(--bad); }
+  .score.green { border-left: 4px solid var(--good); } .score.yellow { border-left: 4px solid var(--warn); } .score.red { border-left: 4px solid var(--bad); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  .card h3 { margin: 0 0 8px; font-size: 14px; }
+  .rule { padding: 8px 0; border-top: 1px solid var(--line); }
+  .rule:first-of-type { border-top: 0; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 10px; margin-right: 6px; }
+  .tag.red { background: var(--bad-bg); color: var(--bad); }
+  .tag.yellow { background: var(--warn-bg); color: var(--warn); }
+  .tag.green { background: var(--good-bg); color: var(--good); }
+  .tag.skipped { color: var(--skip); border: 1px solid var(--line); }
+  .finding { font-size: 13px; margin: 4px 0 0 4px; }
+  .finding a { color: var(--accent); cursor: pointer; }
+  .doc { font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 75vh; overflow: auto; padding: 0; }
+  .ln { display: grid; grid-template-columns: 44px 1fr; }
+  .ln span:first-child { color: var(--muted); text-align: right; padding-right: 10px; user-select: none; }
+  .ln span:last-child { white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 10px; }
+  .ln.red { background: var(--bad-bg); } .ln.yellow { background: var(--warn-bg); }
+  .ln.flash { outline: 2px solid var(--accent); }
+  mark { background: var(--mark); color: inherit; border-radius: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td code { font-size: 12px; overflow-wrap: anywhere; }
+  .err { color: var(--bad); }
+  .plugin { margin-bottom: 16px; border-left: 4px solid var(--line); }
+  .plugin.green { border-left-color: var(--good); } .plugin.yellow { border-left-color: var(--warn); }
+  .plugin p { margin: 4px 0 8px; }
+  .mixbar { display: flex; height: 22px; border-radius: 4px; overflow: hidden; font-size: 11px; font-weight: 600; }
+  .mixbar div { display: flex; align-items: center; justify-content: center; color: #fff; white-space: nowrap; overflow: hidden; min-width: 0; }
+  .suggestions { margin: 6px 0; padding-left: 20px; } .suggestions li { margin: 4px 0; }
+  .suggestions a, .plugin details a { color: var(--accent); cursor: pointer; }
+  .plugin details { margin-top: 6px; } .plugin summary { cursor: pointer; }
+  .plugin-toggle { display: inline-flex; align-items: center; gap: 4px; }
+  .guide { max-width: 760px; }
+  .guide h1 { font-size: 22px; margin: 0 0 8px; }
+  .guide h2 { font-size: 18px; margin: 28px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .guide h3 { font-size: 15px; margin: 20px 0 6px; }
+  .guide p, .guide li { max-width: 70ch; }
+  .guide code { font-size: 13px; background: var(--bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .guide table { margin: 8px 0 12px; }
+  .guide-wrap { overflow-x: auto; }
+  .sig { padding: 6px 0; }
+  .sig-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; }
+  .bar { height: 6px; background: var(--bg); border-radius: 3px; margin-top: 4px; overflow: hidden; }
+  .bar div { height: 100%; border-radius: 3px; }
+  .bar .green { background: var(--good); } .bar .yellow { background: var(--warn); } .bar .red { background: var(--bad); }
+  @media (max-width: 800px) {
+    main { grid-template-columns: 1fr; }
+    aside { border-right: 0; border-bottom: 1px solid var(--line); }
+    .cols { grid-template-columns: 1fr; }
+    section { padding: 16px; }
+    .rules-wrap { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Blog Lint</h1>
+  <nav>
+    <button id="tab-results" class="on" onclick="showTab('results')">Results</button>
+    <button id="tab-rules" onclick="showTab('rules')">Rules</button>
+    <button id="tab-guide" onclick="showTab('guide')">Guide</button>
+  </nav>
+</header>
+<p id="stale" class="stale" role="status" hidden></p>
+<main>
+  <aside>
+    <div id="local-wrap" hidden>
+      <h2>Opened from terminal</h2>
+      <div id="local" class="list"></div>
+    </div>
+    <h2>Drafts</h2>
+    <div id="drafts" class="list"></div>
+    <h2>Website PR</h2>
+    <form id="pr-form" class="pr-form">
+      <input id="pr-n" inputmode="numeric" placeholder="PR number, e.g. 22" aria-label="Website PR number">
+      <button class="btn" type="submit">Load</button>
+    </form>
+    <div id="pr" class="list"></div>
+    <h2>Published</h2>
+    <div id="published" class="list"><p class="muted">Loading…</p></div>
+  </aside>
+  <section id="results">
+    <p class="muted">Pick a draft, a published post, or a website PR on the left.</p>
+  </section>
+  <section id="rules" hidden></section>
+  <section id="guide" hidden></section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let current = null;
+// Plugins left out of the run. Remembered per browser; the page works without storage.
+let skip = new Set();
+try { skip = new Set(JSON.parse(localStorage.getItem("lint-skip") || "[]")); } catch (e) {}
+function togglePlugin(name, on) {
+  on ? skip.delete(name) : skip.add(name);
+  try { localStorage.setItem("lint-skip", JSON.stringify([...skip])); } catch (e) {}
+  open(current);
+}
+
+async function api(path) {
+  const r = await fetch(path);
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || r.statusText);
+  return data;
+}
+
+async function fixWithAgent(btn) {
+  const wrap = btn.parentElement;
+  wrap.querySelector(".fix-tip")?.remove();
+  btn.disabled = true;
+  const q = new URLSearchParams({file: current.name, source: current.source, pr: current.pr || "", skip: [...skip].join(",")});
+  let html;
+  try {
+    const r = await fetch("/api/fix?" + q, {method: "POST"});
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || r.statusText);
+    btn.classList.add("sent");
+    btn.innerHTML = `<span class="spark">✨</span> Ready for your agent`;
+    html = `<strong>Go back to your agent and say <em>fix</em>. Quarry opens when the suggestions are ready.</strong>
+      <details><summary>No agent there?</summary>Paste this into Claude Code or Codex: <code>${esc(data.handoff)}</code></details>`;
+  } catch (e) {
+    btn.disabled = false;
+    html = `<strong>Couldn't send this post.</strong>${esc(e.message)}`;
+  }
+  wrap.insertAdjacentHTML("beforeend", `<div class="fix-tip" role="status">
+    <button class="close" aria-label="Close" onclick="this.parentElement.remove()">×</button>${html}</div>`);
+}
+
+function showTab(name) {
+  for (const t of ["results", "rules", "guide"]) {
+    $("#" + t).hidden = t !== name;
+    $("#tab-" + t).classList.toggle("on", t === name);
+  }
+  if (name === "rules") loadRules();
+  if (name === "guide") loadGuide();
+}
+
+function fillList(el, names, source, pr, empty) {
+  el.innerHTML = names.length
+    ? names.map(n => `<button data-name="${esc(n)}" data-source="${source}" data-pr="${pr ?? ""}">${esc(n)}</button>`).join("")
+    : `<p class="muted">${esc(empty)}</p>`;
+  el.querySelectorAll("button").forEach(b => b.onclick = () => {
+    open({source: b.dataset.source, name: b.dataset.name, pr: b.dataset.pr});
+  });
+}
+
+async function loadLists() {
+  const local = await api("/api/local");
+  $("#local-wrap").hidden = !local.length;
+  fillList($("#local"), local, "local", null, "");
+  fillList($("#drafts"), await api("/api/drafts"), "draft", null, "No drafts in drafts/");
+  try {
+    fillList($("#published"), await api("/api/published"), "published", null, "No published posts found");
+  } catch (e) {
+    $("#published").innerHTML = `<p class="err">${esc(e.message)}</p>`;
+  }
+}
+
+$("#pr-form").onsubmit = async ev => {
+  ev.preventDefault();
+  const n = $("#pr-n").value.trim().replace(/^#/, "");
+  $("#pr").innerHTML = `<p class="muted">Fetching PR #${esc(n)}…</p>`;
+  try {
+    const pr = await api(`/api/pr?n=${encodeURIComponent(n)}`);
+    const meta = `<p class="pr-meta"><a href="${esc(pr.url)}" target="_blank" rel="noopener">#${pr.pr}</a>
+      ${esc(pr.title || "")} <span class="muted">${esc((pr.state || "").toLowerCase())}</span></p>`;
+    const box = document.createElement("div");
+    fillList(box, pr.posts, "pr", pr.pr, "This PR doesn't add or change a blog post");
+    $("#pr").innerHTML = meta;
+    $("#pr").append(...box.childNodes);
+    if (pr.posts.length === 1) open({source: "pr", name: pr.posts[0], pr: String(pr.pr)});
+  } catch (e) {
+    $("#pr").innerHTML = `<p class="err">${esc(e.message)}</p>`;
+  }
+};
+
+async function open(item) {
+  current = item;
+  showTab("results");
+  document.querySelectorAll("aside button[data-name]").forEach(b => b.classList.toggle("on",
+    b.dataset.name === item.name && b.dataset.source === item.source && b.dataset.pr === (item.pr || "")));
+  $("#results").innerHTML = `<p class="muted">Linting…</p>`;
+  const q = new URLSearchParams({file: item.name, source: item.source, pr: item.pr || "", skip: [...skip].join(",")});
+  try {
+    render(await api(`/api/lint?${q}`));
+  } catch (e) {
+    $("#results").innerHTML = `<p class="err">${esc(e.message)}</p>`;
+  }
+}
+
+function render(r) {
+  const hits = {};
+  for (const res of r.results) for (const f of res.findings)
+    if (f.line) (hits[f.line] ||= []).push({m: f.match, lvl: res.level});
+
+  const ai = r.ai_likeness;
+  if (ai) for (const s of ai.signals) for (const h of s.hits) (hits[h.line] ||= []).push({m: h.match, lvl: s.level});
+  const aiCard = !ai ? "" : ai.score === null
+    ? `<div class="score none"><span class="muted">AI-likeness</span><b>—</b><span class="muted">${esc(ai.note)}</span></div>`
+    : `<div class="score ${ai.level}"><span class="muted">AI-likeness · suggestion</span>
+      <b>${ai.score}/100</b><span class="muted">${esc(ai.band)} chance of being flagged</span></div>`;
+  const aiPanel = ai && ai.score !== null ? `<div class="card" style="margin-bottom:16px"><h3>AI-likeness signals</h3>
+      <p class="muted" style="margin:0 0 8px">Estimate from the surface signals AI detectors look for. Bars show how close each signal is to typical AI text.</p>
+      ${ai.signals.map(s => `<div class="sig">
+        <div class="sig-head"><span>${esc(s.label)}</span>
+          <span class="muted">${esc(s.value)} · human ≈ ${esc(s.human)}, AI ≈ ${esc(s.ai)}</span></div>
+        <div class="bar"><div class="${s.level}" style="width:${s.strength}%"></div></div>
+        ${s.hits.length ? `<div class="finding">${s.hits.slice(0, 6).map(h =>
+          `<a onclick="jump(${h.line})">line ${h.line}</a> “${esc(h.match)}”`).join(" · ")}${s.hits.length > 6 ? ` · +${s.hits.length - 6} more` : ""}</div>` : ""}
+      </div>`).join("")}</div>` : "";
+
+  const scores = aiCard + Object.entries(r.summary).map(([cat, v]) => {
+    return `<div class="score ${v.level}"><span class="muted">${esc(cat)}</span>
+            <b>${v.passed}/${v.total}</b><span class="muted">rules passed</span></div>`;
+  }).join("");
+
+  const order = {red: 0, yellow: 1, green: 2};
+  const label = {red: "fail", yellow: "near miss", green: "pass"};
+  const rank = x => x.status === "skipped" ? 3 : order[x.level];
+  const rules = [...r.results].sort((a, b) => rank(a) - rank(b)).map(res => {
+    const val = (res.value !== undefined ? ` <span class="muted">(${esc(res.value)})</span>` : "")
+      + (res.note ? ` <span class="muted">· ${esc(res.note)}</span>` : "");
+    const fs = res.findings.map(f => `<div class="finding">
+        ${f.line ? `<a onclick="jump(${f.line})">line ${f.line}</a>` : "whole post"}
+        — ${f.match ? `“${esc(f.match)}” — ` : ""}${esc(f.message)}</div>`).join("");
+    return `<div class="rule"><span class="tag ${res.status === "skipped" ? "skipped" : res.level}">${res.status === "skipped" ? "skipped" : label[res.level]}</span>
+            <b>${esc(res.id)}</b> <span class="muted">${esc(res.category)} · ${esc(res.severity || "warning")}</span>${val}${fs}</div>`;
+  }).join("");
+
+  const doc = r.lines.map((line, i) => {
+    const n = i + 1;
+    let html = esc(line);
+    const hs = hits[n] || [];
+    for (const m of new Set(hs.map(x => x.m))) html = html.split(esc(m)).join(`<mark>${esc(m)}</mark>`);
+    const lvl = hs.some(x => x.lvl === "red") ? "red" : hs.some(x => x.lvl === "yellow") ? "yellow" : "";
+    return `<div class="ln ${lvl}" id="L${n}"><span>${n}</span><span>${html || " "}</span></div>`;
+  }).join("");
+
+  const fails = r.results.filter(x => x.status === "fail").length;
+  $("#results").innerHTML = `
+    <div class="toolbar">
+      <button class="btn primary" onclick="open(current)">Re-run lint</button>
+      ${Object.values(r.plugins || {}).map(p => `<label class="muted plugin-toggle">
+        <input type="checkbox" ${p.skipped && p.reason !== "skipped" ? "disabled" : ""} ${p.skipped ? "" : "checked"}
+          onchange="togglePlugin('${esc(p.name)}', this.checked)"> ${esc(p.title || p.name)}</label>`).join("")}
+      <span class="fix-wrap"><button class="btn fix-btn" id="fix-btn" onclick="fixWithAgent(this)"
+        title="Turn these results into suggestions in Quarry, with the agent session that opened this view">✨ Fix with my agent</button></span>
+      <span class="muted">${esc(r.file)} · ${r.metrics.word_count} words · ${fails} rule${fails === 1 ? "" : "s"} failing</span>
+    </div>
+    <div class="scores">${scores}</div>
+    ${pluginCards(r.plugins || {})}
+    ${aiPanel}
+    <div class="cols">
+      <div class="card"><h3>Rules</h3>${rules}</div>
+      <div class="card doc">${doc}</div>
+    </div>`;
+}
+
+const ROOM_COLORS = {1: "var(--room1)", 2: "var(--room2)", 3: "var(--room3)"};
+
+function suggestionList(list) {
+  return list.map(s => `<li>${s.lines ? `<a onclick="jump(${s.lines[0]})">line ${s.lines[0]}</a> · ` : ""}${esc(s.text)}</li>`).join("");
+}
+
+function pluginCards(plugins) {
+  return Object.values(plugins).filter(p => !p.skipped).map(p => {
+    if (p.error) return `<div class="card plugin none"><h3>${esc(p.title || p.name)}</h3>
+      <p class="err">Plugin error: ${esc(p.error)}</p></div>`;
+    const d = p.details || {};
+    const mix = d.mix ? `<div class="mixbar" role="img" aria-label="Room mix">${[1, 2, 3].map(k => d.mix[k]
+        ? `<div style="flex:${d.mix[k]};background:${ROOM_COLORS[k]}">Room ${k} · ${d.mix[k]}%</div>` : "").join("")}</div>
+      <p class="muted">Coverage ${d.coverage}% of the text · Advisory: doesn't affect the scores above</p>` : "";
+    const sections = d.sections && d.sections.length > 1 ? `<details><summary class="muted">Mix by section</summary>
+      <table>${d.sections.map(s => `<tr><td><a onclick="jump(${s.line})">${esc(s.title)}</a></td>
+        <td>${[1, 2, 3].map(k => `R${k} ${s.mix[k]}%`).join(" · ")}</td></tr>`).join("")}</table></details>` : "";
+    return `<div class="card plugin ${esc(p.tone || "none")}"><h3>${esc(p.title || p.name)}</h3>
+      <p>${esc(p.summary)}</p>${mix}
+      ${p.suggestions && p.suggestions.length ? `<ul class="suggestions">${suggestionList(p.suggestions)}</ul>` : ""}
+      ${p.minor ? `<p class="muted"><i>Minor: ${esc(p.minor)}</i></p>` : ""}${sections}</div>`;
+  }).join("");
+}
+
+function jump(n) {
+  const el = document.getElementById("L" + n);
+  if (!el) return;
+  el.scrollIntoView({block: "center", behavior: "smooth"});
+  el.classList.add("flash");
+  setTimeout(() => el.classList.remove("flash"), 1200);
+}
+
+async function loadRules() {
+  try {
+    const cfg = await api("/api/rules");
+    const limit = r => r.type === "metric"
+      ? ("max" in r ? `max ${r.max}` : `min ${r.min}`)
+      : r.type === "pattern" ? `allowed ${r.max ?? 0}×` : r.type === "required" ? "must appear"
+      : r.type === "assets" ? "right folder + file exists" : r.type === "headings" ? "## first, no skipped levels" : "required fields";
+    const pat = p => typeof p === "string" ? `<code>${esc(p)}</code>`
+      : `<code>${esc(p.pattern)}</code> → <code>${esc(p.replace)}</code>`;
+    const what = r => r.patterns ? r.patterns.map(pat).join("<br>")
+      : r.metric ? `<code>${esc(r.metric)}</code>` : r.fields ? esc(r.fields.join(", "))
+      : r.type === "assets" ? `images in post, author picture <code>${esc(r.author_picture)}</code>, fields: ${esc(r.image_fields.join(", "))}` : "";
+    $("#rules").innerHTML = `
+      <div class="toolbar">
+        <button class="btn primary" onclick="loadRules()">Reload rules</button>
+        <span class="muted">Edit <code>rules.json</code>, <code>site.json</code>, or a plugin's rules, then reload. ${cfg.rules.length} rules.</span>
+      </div>
+      <p class="muted">${esc(cfg.baseline)}</p>
+      <p class="muted">Severity: ${Object.entries(cfg.severities || {}).map(([k, v]) => `<b>${esc(k)}</b>: ${esc(v)}`).join(" · ")}
+        To switch a rule off inside a post: <code>&lt;!-- lint ignore rule-id --&gt;</code> (next paragraph) or
+        <code>&lt;!-- lint disable rule-id --&gt;</code> … <code>&lt;!-- lint enable --&gt;</code>.</p>
+      <p class="muted">Plugins (advisory, on by default, skippable): ${Object.entries(cfg.plugins || {}).map(([n, p]) =>
+        `<b>${esc(n)}</b>${p.enabled === false ? " (disabled)" : ""} — ${esc(p.description || "")}`).join("; ") || "none"}.
+        Settings for each live in <code>lint/plugins/&lt;name&gt;/</code>.</p>
+      <div class="card rules-wrap"><table>
+        <tr><th>Rule</th><th>Group</th><th>Severity</th><th>Checks</th><th>Limit</th><th>Message</th></tr>
+        ${cfg.rules.map(r => `<tr><td><b>${esc(r.id)}</b></td><td>${esc(r.category)}</td><td>${esc(r.severity || "warning")}</td>
+          <td>${what(r)}</td>
+          <td>${esc(limit(r))}</td><td>${esc(r.message)}</td></tr>`).join("")}
+      </table></div>`;
+  } catch (e) {
+    $("#rules").innerHTML = `<p class="err">${esc(e.message)}</p>`;
+  }
+}
+
+// Small Markdown renderer for GUIDE.md: headings, paragraphs, lists, tables, bold, code, links.
+function inline(s) {
+  return esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+
+function markdown(md) {
+  const out = [], lines = md.split("\n");
+  for (let i = 0; i < lines.length;) {
+    const l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    const h = l.match(/^(#{1,3})\s+(.*)/);
+    if (h) { out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); i++; continue; }
+    if (l.startsWith("|")) {
+      const rows = [];
+      while (i < lines.length && lines[i].startsWith("|")) rows.push(lines[i++]);
+      const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const body = rows.filter((_, k) => k !== 1 || !/^[\s|:-]+$/.test(rows[1]));
+      out.push(`<div class="guide-wrap"><table><tr>${cells(body[0]).map(c => `<th>${inline(c)}</th>`).join("")}</tr>` +
+        body.slice(1).map(r => `<tr>${cells(r).map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("") + "</table></div>");
+      continue;
+    }
+    if (/^\s*- /.test(l)) {
+      const items = [];
+      while (i < lines.length && (/^\s*- /.test(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && items.length)))
+        if (/^\s*- /.test(lines[i])) items.push(lines[i++].replace(/^\s*- /, ""));
+        else items[items.length - 1] += " " + lines[i++].trim();
+      out.push(`<ul>${items.map(x => `<li>${inline(x)}</li>`).join("")}</ul>`);
+      continue;
+    }
+    const para = [];
+    while (i < lines.length && lines[i].trim() && !/^(#|\||\s*- )/.test(lines[i])) para.push(lines[i++].trim());
+    out.push(`<p>${inline(para.join(" "))}</p>`);
+  }
+  return out.join("\n");
+}
+
+async function loadGuide() {
+  try {
+    const r = await fetch("/api/guide");
+    if (!r.ok) throw new Error("GUIDE.md not found");
+    $("#guide").innerHTML = `<div class="guide">${markdown(await r.text())}
+      <p class="muted">Source: <code>lint/GUIDE.md</code></p></div>`;
+  } catch (e) {
+    $("#guide").innerHTML = `<p class="err">${esc(e.message)}</p>`;
+  }
+}
+
+fetch("/api/freshness").then(r => r.json()).then(d => {
+  if (!d.warning) return;
+  const el = document.getElementById("stale");
+  el.textContent = "⚠️ " + d.warning;
+  el.hidden = false;
+}).catch(() => {});
+
+loadLists().then(() => {
+  // Open straight on a post when the URL names one (e.g. server.py --post FILE).
+  const q = new URLSearchParams(location.search);
+  if (q.get("file")) open({source: q.get("source") || "draft", name: q.get("file"), pr: q.get("pr") || ""});
+});
+</script>
+</body>
+</html>
