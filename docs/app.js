@@ -1,3 +1,4 @@
+import {editingPrompt,setupAgent} from './agent.js'
 import {documentView,findingsView} from './review.js'
 import {acknowledge,analysis} from './analysis.js'
 import {readFile} from './readers.js'
@@ -65,7 +66,7 @@ window.ondrop=e=>{
   if(!$('start').hidden) choose(e.dataTransfer.files[0])
 }
 function unlock(){
-  run.disabled=$('rooms').disabled=$('product').disabled=$('domain').disabled=input.disabled=profile.disabled=$('clear').disabled=$('example').disabled=false
+  $('fix').disabled=$('download').disabled=run.disabled=$('rooms').disabled=$('product').disabled=$('domain').disabled=input.disabled=profile.disabled=$('clear').disabled=$('example').disabled=false
   $('status').textContent=''
 }
 function error(message){
@@ -87,7 +88,7 @@ function check(){
   const rooms=roomSettings()
   if(rooms===undefined) return
   if(!worker) startWorker()
-  run.disabled=$('rooms').disabled=$('product').disabled=$('domain').disabled=input.disabled=profile.disabled=$('clear').disabled=$('example').disabled=true
+  $('fix').disabled=$('download').disabled=run.disabled=$('rooms').disabled=$('product').disabled=$('domain').disabled=input.disabled=profile.disabled=$('clear').disabled=$('example').disabled=true
   $('status').textContent='Checking locally… The first run may take a few seconds.'
   worker.postMessage({id:++serial,text:input.value,profile:profile.value,rooms,disabled:[...skipped()]})
 }
@@ -153,14 +154,18 @@ function render(){
   $('summary').focus({preventScroll:true})
   window.scrollTo(0,0)
 }
-$('download').onclick=()=>{
+function reportText(){
   const rows=['Docu Lint', $('meta').textContent, $('summary').textContent,'',...reportRows,'','Findings']
   for(const r of report.results) for(const f of r.findings){
     rows.push(`${f.line?`Line ${f.line}`:'Document'} · ${r.severity} · ${r.id} · ${f.match||''}`,f.message)
     if(f.replacement!=null) rows.push(`Suggested edit: ${f.replacement||'Remove this phrase'}`)
     rows.push('')
   }
-  const url=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/plain;charset=utf-8'}))
+  return rows.join('\n')
+}
+setupAgent(()=>editingPrompt(input.value,reportText()))
+$('download').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([reportText()],{type:'text/plain;charset=utf-8'}))
   const link=document.createElement('a')
   link.download='docu-lint-report.txt'
   link.href=url

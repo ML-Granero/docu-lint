@@ -53,14 +53,15 @@
 <p class="tip" id="credit"></p>
 </div>
 <div class="flex"></div>
-<p class="privacy"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg> Your text stays on this device</p>
+<p class="privacy"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg> Checks run on this device</p>
 <button class="primary row" id="run">Check writing <span>→</span></button>
 </aside>
 </div>
 <p id="note"></p>
 </section>
 <section id="results" hidden>
-<div class="row actions"><button id="back">← Edit text</button><button class="outline" id="download">Download report ↓</button></div>
+<div class="row actions"><button id="back">← Edit text</button><div class="actions-right"><button class="outline" id="download">Download report ↓</button>
+<button class="primary" id="fix">Fix it with my AI agent ↗</button></div></div>
 <h1 id="summary" tabindex="-1"></h1>
 <p id="meta"></p>
 <div id="analysis"></div>
@@ -76,9 +77,27 @@
 </main>
 <dialog><button class="close" aria-label="Close">×</button><h2>How it works</h2>
 <p>Paste text or open a file. For Google Docs, download a Word copy first. Pick a profile and click Check writing.</p>
-<p>Docu Lint runs English writing rules in your browser. It downloads the checker once per uncached visit. Your text stays in this tab and is lost when you reload.</p>
+<p>Docu Lint runs English writing rules in your browser. It downloads the checker once per uncached visit. Your draft clears when you reload. If you use Fix it with my AI agent, you choose whether to copy the text or share it with another service.</p>
 <p>Expand a category to see each rule’s grade. AI-likeness and optional Three Rooms feedback are advisory. Both need at least 150 words to give a score.</p>
 <p>Click a finding to locate it, or turn off a rule for this session. Edit the extracted text and recheck it. Your original file stays unchanged.</p>
 <p>For Word and ODT we read paragraphs and standard headings. PDF checks use selectable text only. Scans, images and password-protected files are unsupported. Use Markdown for the most complete formatting checks.</p>
+</dialog>
+<dialog id="handoff" aria-labelledby="handoffTitle">
+<button class="close" id="cancelShare" aria-label="Close sharing options">×</button>
+<h2 id="handoffTitle">Fix it with my AI agent</h2>
+<p>Review the instructions, checked text and findings below. Remove private details before sharing. Your agent’s privacy policy and usage limits apply.</p>
+<label for="provider">Preferred agent</label>
+<select id="provider"></select>
+<label for="prompt">Your prompt</label>
+<textarea id="prompt" spellcheck="false"></textarea>
+<p id="viaClipboard"></p>
+<p id="longPrompt">This prompt is too long for a chat link. Copying keeps the full text together.</p>
+<button class="primary" id="copyOpen">Copy prompt</button>
+<p role="status" id="shareStatus"></p>
+<a id="reopen" target="_blank" rel="noopener noreferrer" hidden>Open chat</a>
+<details id="direct"><summary>Prefill the chat directly</summary>
+<p>This puts the entire preview in a link. The provider receives it as soon as you open the link and may send the message automatically. It can appear in history and logs. Use only for non-sensitive drafts.</p>
+<button id="sendPrompt" class="outline">Share via link</button></details>
+<p>Docu Lint remembers your agent on this device. You can change it here anytime.</p>
 </dialog>
 </body></html>

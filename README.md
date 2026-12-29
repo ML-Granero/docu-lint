@@ -39,6 +39,23 @@ before compression. Files are limited to 20 MB and checks to 500,000 characters.
 Line numbers refer to the extracted text. Scans, images and encrypted files are
 unsupported. The checker uses patterns and cannot verify facts or authorship.
 
+## Ask your preferred AI agent for an edit
+
+Choose **Fix it with my AI agent** in the results. Review the instructions,
+the draft you just checked and your report. For files, the draft is extracted
+text. You can remove anything sensitive before sharing.
+
+- **Copy & open** copies the preview and opens ChatGPT, Claude, Gemini or Copilot.
+  Paste it into the chat when ready. Choose **Another agent** to copy only.
+- **Prefill the chat directly** is available for shorter ChatGPT and Claude prompts.
+  The link contains the preview and sends it to the provider on opening. It may
+  be logged, appear in browser history or submit immediately. Keep private
+  drafts out of links. If your provider ignores the link, use copy and paste.
+
+Docu Lint remembers the chosen agent in this browser when storage is available.
+Checking remains local. Using an external assistant is optional and subject
+to its own privacy terms and account limits. No API key or Quarry setup is needed.
+
 ## Read your results
 
 Expand any category to see the grade for each rule. AI-likeness shows nine writing

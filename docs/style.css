@@ -114,3 +114,19 @@ mark{background:#ffedac;color:inherit}
 #analysis .signals section{padding:14px;background:var(--paper);border-radius:10px;height:100%}
 progress{accent-color:var(--accent);display:block;width:100%;height:10px;margin-top:6px}
 @media(max-width:900px){.cards,.signals{grid-template-columns:1fr}}
+
+.actions,.actions-right{flex-wrap:wrap}
+.actions-right{display:flex;gap:12px}
+#handoff{width:min(590px,94%);max-width:94%;padding:28px}
+#handoff h2{font-size:22px;margin-right:20px}
+#handoff p,#handoff label,#handoff summary{font-size:14px}
+#handoff label{display:block;margin-top:14px}
+#handoff select{margin:6px 0 0}
+#prompt{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:12px;font-size:14px;line-height:1.45;height:190px;margin-top:6px}
+#prompt:focus{outline:2px solid var(--accent)}
+#copyOpen,#sendPrompt{width:100%;margin-top:12px}
+#direct{padding-top:14px;margin-top:16px;border-top:1px solid var(--line)}
+#direct summary{cursor:pointer;font-weight:650;color:var(--accent)}
+#shareStatus:empty{display:none}
+#shareStatus{color:var(--accent)}
+@media(max-width:540px){.actions-right,.actions-right button{width:100%}#handoff{padding:20px}}

@@ -2,6 +2,12 @@
 
 ## December 29, 2026
 
+### Take your draft and feedback to your AI agent
+
+Select **Fix it with my AI agent** after checking your writing. You can edit a ready-made request that includes your draft and the full report. Choose your assistant once and Docu Lint will remember it in this browser.
+
+**Copy & open** lets you paste the request into your chat when you’re ready. For shorter drafts, you can also try opening ChatGPT or Claude with the request already filled in. Use that option only for non-sensitive text. Opening the link shares the request immediately and can leave a copy in your browser history.
+
 ### See what shaped your results
 
 - Expand **Common clichés**, **Style**, or **Formatting** to see which rules passed, which came close and which need attention. Each finding now shows its severity.
