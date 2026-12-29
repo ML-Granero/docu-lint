@@ -1,0 +1,23 @@
+name: Code quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Qlty CLI
+        run: |
+          curl -fsSL https://github.com/qltysh/qlty/releases/download/v0.683.0/qlty-x86_64-unknown-linux-gnu.tar.xz -o "$RUNNER_TEMP/qlty.tar.xz"
+          echo "fb64769c3df812c6489f1d71712f7848f3f5bf096d3c3d7a2055d402d60e0824  $RUNNER_TEMP/qlty.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/qlty.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/qlty-x86_64-unknown-linux-gnu" >> "$GITHUB_PATH"
+      - name: Run Qlty and regression tests
+        run: npm run quality
