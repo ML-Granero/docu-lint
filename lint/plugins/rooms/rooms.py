@@ -4,7 +4,7 @@
 Deterministic: counts the signal families in rooms.json, so the same file
 always gets the same result. Advisory only; it never fails a post.
 
-Usage (from the blog-lint repository root):
+Usage (from the docu-lint repository root):
   python3 lint/plugins/rooms/rooms.py POST.md [POST.md ...]
   python3 lint/plugins/rooms/rooms.py FOLDER        collection overview
   Add --json for machine-readable output.

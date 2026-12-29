@@ -15,7 +15,7 @@ from pathlib import Path
 
 
 ALLOWED_OPS = {"comment.add", "suggestion.add"}
-AGENT_ID = "ai:blog-lint"
+AGENT_ID = "ai:docu-lint"
 
 
 class QuarryError(Exception):
@@ -86,7 +86,7 @@ class Doc:
         if not notes:
             return None
         return _request("POST", f"{self.api}/transactions", {
-            "client_tx_id": f"blog-lint-{uuid.uuid4()}", "base_clock": self.blocks()["document_clock"],
+            "client_tx_id": f"docu-lint-{uuid.uuid4()}", "base_clock": self.blocks()["document_clock"],
             "actor": {"kind": "agent", "id": AGENT_ID, "label": "Blog lint"},
             "ops": [make_op(c) for c in notes]})
 
@@ -106,7 +106,7 @@ class Doc:
         if not ops:
             return None
         return _request("POST", f"{self.api}/transactions", {
-            "client_tx_id": f"blog-lint-{uuid.uuid4()}", "base_clock": base_clock,
+            "client_tx_id": f"docu-lint-{uuid.uuid4()}", "base_clock": base_clock,
             "actor": {"kind": "agent", "id": AGENT_ID, "label": label}, "ops": ops})
 
 

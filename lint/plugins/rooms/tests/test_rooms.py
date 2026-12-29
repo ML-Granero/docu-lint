@@ -1,6 +1,6 @@
 """Tests for the Rooms plugin.
 
-Run from the blog-lint repository root:
+Run from the docu-lint repository root:
   python3 -m unittest discover -s lint/plugins/rooms/tests -v
 
 Tests use local fixtures.

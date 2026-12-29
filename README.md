@@ -1,4 +1,4 @@
-# blog-lint
+# docu-lint
 
 Review Markdown and MDX drafts from a terminal or local browser. Find vague links,
 missing alt text, heading jumps, repeated phrasing and inconsistent product spelling.
@@ -9,8 +9,8 @@ Each finding points to the line you can edit. The checker leaves your files unch
 Use Python 3.11 or newer. The checker uses only the standard library.
 
 ```sh
-git clone https://github.com/ML-Granero/blog-lint.git
-cd blog-lint
+git clone https://github.com/ML-Granero/docu-lint.git
+cd docu-lint
 python3 lint/lint.py examples/post.md
 python3 lint/lint.py examples/post.md --json
 python3 lint/server.py --post examples/post.md
