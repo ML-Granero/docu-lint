@@ -4,7 +4,9 @@ Check English writing for repeated words, vague links, inconsistent product name
 skipped headings and more. The web app runs the Python rules in your browser.
 No account, API key or document upload is required.
 
-[What’s new in Docu Lint](CHANGELOG.md)
+**[Open Docu Lint](https://ml-granero.github.io/docu-lint/)** · [What’s new](CHANGELOG.md)
+
+The public app runs without Quarry. GitHub Pages serves the app files, and your browser checks your writing on your device.
 
 ## Check a document
 
@@ -71,7 +73,7 @@ The AI-likeness score counts writing patterns and cannot establish authorship.
   the repository root. Add a `repo` value such as `owner/website` for PR lookups.
 - The example enables [Rooms](lint/plugins/rooms/README.md), an advisory check
   for the intended audience of a post. Customize the sample product in rooms.json.
-- The optional [Quarry workflow](quarry/README.md) sends drafts to a server you
+- The separate, opt-in [Quarry workflow](quarry/README.md) sends drafts to a server you
   configure with QUARRY_SERVER. Only use a server you trust.
 
 See [CLI and browser options](lint/README.md) for more detail.

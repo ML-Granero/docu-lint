@@ -2,6 +2,10 @@
 
 ## December 29, 2026
 
+### Open Docu Lint in your browser
+
+[Start checking your writing](https://ml-granero.github.io/docu-lint/) without installing anything or signing in. Choose **Try a sample** to see the checker in action. The public app checks your text on your device without using Quarry.
+
 ### Check more kinds of writing
 
 You can now choose **General writing**, **Blog post**, **Documentation**, **README**, or **Changelog**. Each profile looks for different things. For example, Documentation flags phrases like “simply install” that can gloss over a tricky step. README checks whether readers have a section to help them get started.
