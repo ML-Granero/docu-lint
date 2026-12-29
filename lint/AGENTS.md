@@ -13,7 +13,7 @@ python3 lint/server.py --post <path/to/post.md>
 
 For a website PR, use `--pr <number>` instead of `--post`: the view opens on the PR's post.
 
-Wait for the line `Blog lint view running at <url>`, then reply only:
+Wait for the line `Docu Lint view running at <url>`, then reply only:
 
 > The lint finished. The results are open at <url>. To get suggestions in Quarry, click
 > **✨ Fix with my agent** there, then say **fix** here.

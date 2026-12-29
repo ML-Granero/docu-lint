@@ -1,8 +1,22 @@
-# Blog lint rules
+# Docu Lint rules
 
 The rules are grouped into three clusters, plus an overall AI-likeness score. Plugins add checks
 that only make sense for one site (see Plugins at the end). Each section below explains why it
 exists, where it comes from, and what it checks.
+
+## Writing profiles
+
+The web app starts with General writing. The CLI defaults to Blog post.
+Use `--profile general` to allow a document title and skip the five blog metrics.
+The docs, readme and changelog profiles also use the general checks.
+
+- **docs** flags instructions such as “just click” or “simply install” so you can check for missing prerequisites.
+- **readme** looks for a heading such as “Usage” or “Quick start”.
+- **changelog** looks for a release heading with a version, ISO date or “Unreleased”.
+
+The heading checks look for Markdown headings. The web app skips structural checks
+on PDFs and skips image and link rules for Word and ODT. The AI-likeness estimate
+and site plugins are features of the local Python tools.
 
 ## Where the rules come from
 

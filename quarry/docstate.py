@@ -38,7 +38,7 @@ def check_unchanged(doc, review):
     return now["document_clock"]
 
 
-AGENT_NAMES = {"Blog lint", "Claude", "Codex"}
+AGENT_NAMES = {"Docu Lint", "Claude", "Codex"}
 
 
 def waiting(doc_review):

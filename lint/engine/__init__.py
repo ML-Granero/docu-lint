@@ -1,4 +1,4 @@
-"""Building blocks of the blog lint. lint.py is the entry point.
+"""Building blocks of Docu Lint. lint.py is the entry point.
 
 MODULES lists them in dependency order, for reloading without a restart.
 """

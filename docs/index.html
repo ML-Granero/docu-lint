@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self' blob:; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Docu Lint · Check your writing</title>
+<meta name="description" content="Check English writing, links and headings in your browser. Paste a draft or open a Word document, PDF, Markdown file or plain text.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="./" class="brand"><img alt="" src="mark.svg" width="36" height="36">Docu Lint</a>
+<nav><button id="help">How it works</button><a href="https://github.com/ML-Granero/docu-lint" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+<section id="start">
+<div class="intro">
+<div><h1>Check your writing<span>.</span></h1>
+<p>Find unclear phrases, repeated words, and formatting issues in your draft.</p></div>
+<img alt="" src="papers.svg">
+</div>
+<div class="desk">
+<div class="input">
+<div class="tabs"><button id="paste" aria-pressed="true">Paste text</button><button id="upload" aria-pressed="false">Open file</button>
+<button id="example">Try a sample ↗</button></div>
+<div id="editor">
+<textarea id="text" aria-label="Document text" placeholder="Start typing or paste your text here…" spellcheck="false"></textarea>
+<div class="row counter"><span id="words">0 words</span><button id="clear">Clear</button></div>
+</div>
+<div id="drop" hidden>
+<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3M6 9l6-6 6 6M3 15v5h18v-5"/></svg>
+<strong>Drop a document here</strong>
+<button id="browse" class="outline">Choose file</button>
+<input type="file" id="file" hidden>
+<small>DOCX, PDF, ODT, HTML, Markdown or plain text<br>Up to 20 MB · Text-based files only</small>
+</div>
+</div>
+<aside>
+<label for="profile">Writing profile</label>
+<select id="profile"><option value="general">General writing</option><option value="blog">Blog post</option><option value="docs">Documentation</option><option value="readme">README</option><option value="changelog">Changelog</option></select>
+<p id="description"></p>
+<div class="flex"></div>
+<p class="privacy"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg> Your text stays on this device</p>
+<button class="primary row" id="run">Check writing <span>→</span></button>
+</aside>
+</div>
+<p id="note"></p>
+</section>
+<section id="results" hidden>
+<div class="row actions"><button id="back">← Edit text</button><button class="outline" id="download">Download report ↓</button></div>
+<h1 id="summary" tabindex="-1"></h1>
+<p id="meta"></p>
+<div class="review"><article><h2>Document</h2><div id="source"></div></article>
+<article><div class="row"><h2>Findings</h2><button id="reset" hidden>Restore rules</button></div><div id="list"></div></article></div>
+</section>
+<p id="status" role="status"></p>
+<footer class="row"><span>Docu Lint · English writing checker</span><a href="https://github.com/ML-Granero/docu-lint/blob/main/lint/GUIDE.md" target="_blank" rel="noopener">Rule guide ↗</a></footer>
+</main>
+<dialog><button class="close" aria-label="Close">×</button><h2>How it works</h2>
+<p>Paste text or open a file. For Google Docs, download a Word copy first. Pick a profile and click Check writing.</p>
+<p>Docu Lint runs English writing rules in your browser. It downloads the checker once per uncached visit. Your text stays in this tab and is lost when you reload.</p>
+<p>Click a finding to locate it, or turn off a rule for this session. Edit the extracted text and recheck it. Your original file stays unchanged.</p>
+<p>For Word and ODT we read paragraphs and standard headings. PDF checks use selectable text only. Scans, images and password-protected files are unsupported. Use Markdown for the most complete formatting checks.</p>
+</dialog>
+</body></html>

@@ -1,0 +1,7 @@
+Docu Lint bundles the following third-party assets. Versions are pinned in package-lock.json.
+Pyodide 0.27.7 (MPL 2.0) https://github.com/pyodide/pyodide/tree/0.27.7
+CPython and its standard library (PSF license) https://docs.python.org/3/license.html
+PDF.js (Apache 2.0) https://github.com/mozilla/pdf.js
+fflate (MIT) https://github.com/101arrowz/fflate
+DM Sans and Newsreader (SIL Open Font License) https://fontsource.org/
+See the accompanying license files for terms.

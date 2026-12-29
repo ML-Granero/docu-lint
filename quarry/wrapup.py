@@ -52,7 +52,7 @@ def save_cmd(a):
     review["saved"] = sha
     Path(a.review).write_text(json.dumps(review, indent=2, ensure_ascii=False) + "\n")
     print(f"Saved as commit {sha[:9]} on PR #{n}: {info['url']}")
-    print(f"Ask the writer: want me to run the blog lint on the new version? "
+    print(f"Ask the writer: want me to run Docu Lint on the new version? "
           f"(lint view: ?source=pr&pr={n}&file={name})")
 
 

@@ -1,17 +1,57 @@
-# docu-lint
+# Docu Lint
 
-Review Markdown and MDX drafts from a terminal or local browser. Find vague links,
-missing alt text, heading jumps, repeated phrasing and inconsistent product spelling.
-Each finding points to the line you can edit. The checker leaves your files unchanged.
+Check English writing for repeated words, vague links, inconsistent product names,
+skipped headings and more. The web app runs the Python rules in your browser.
+No account, API key or document upload is required.
 
-## Try it
+## Check a document
+
+Choose **Try a sample**, paste text or drop a file onto the page. Select a writing
+profile and click **Check writing**. Click a finding to see the passage. You can
+turn off individual rules, edit the extracted text, check again and download a
+plain-text report. The original document stays unchanged. Reloading clears the draft.
+
+| Profile | What it checks |
+| --- | --- |
+| General writing | Wording, repetition, product names, links and heading levels |
+| Blog post | Adds editorial rhythm and voice targets and expects the site to supply the page title |
+| Documentation | Adds checks for instructions such as “simply run” |
+| README | Looks for a section about installation, usage or getting started |
+| Changelog | Looks for a version, date or Unreleased heading |
+
+The web app starts in General writing. The CLI defaults to Blog post for compatibility.
+The last three profiles build on General writing.
+
+| Input | What to expect |
+| --- | --- |
+| Paste, Markdown, MDX, plain text | Markdown syntax is recognized. MDX components are never executed. |
+| Word (.docx), OpenDocument (.odt) | Paragraphs and standard headings. Image and link checks are skipped. |
+| PDF | Selectable text only. Reading order may vary. Structural checks are skipped. |
+| HTML | Text, headings, link labels and image alt text. Scripts do not run. |
+| Google Docs | Paste text or choose File → Download → Microsoft Word (.docx) first. |
+
+Use a recent browser. The first check downloads the Python runtime, about 14 MB
+before compression. Files are limited to 20 MB and checks to 500,000 characters.
+Line numbers refer to the extracted text. Scans, images and encrypted files are
+unsupported. The checker uses patterns and cannot verify facts or authorship.
+
+## Run the browser app locally
+
+From the repository root run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`
+and open [localhost](http://127.0.0.1:8000/). All runtime assets are bundled.
+Opening the HTML file directly will not start the worker.
+
+## Use the Python CLI
+
+The CLI takes plain text, Markdown and MDX. Use the web app for Word, ODT and PDF.
 
 Use Python 3.11 or newer. The checker uses only the standard library.
 
 ```sh
 git clone https://github.com/ML-Granero/docu-lint.git
 cd docu-lint
-python3 lint/lint.py examples/post.md
+python3 lint/lint.py examples/post.md --profile general
+python3 lint/lint.py --help
 python3 lint/lint.py examples/post.md --json
 python3 lint/server.py --post examples/post.md
 ```
@@ -41,3 +81,15 @@ python3 -m unittest discover -s lint/tests
 python3 -m unittest discover -s lint/plugins/rooms/tests
 python3 -m unittest discover -s quarry/tests
 ```
+
+## Publish with GitHub Pages
+
+In Settings → Pages choose **Deploy from a branch**, select **main** and **/docs**,
+then save. GitHub publishes changes from that folder automatically. No server
+functions or paid services are used.
+
+The [web build](web/build.mjs) copies the generic Python engine, rules, profiles and
+pinned browser dependencies into the site. After editing the engine or dependencies,
+use Node 22.13+ and run `npm ci --ignore-scripts` followed by `npm run build`.
+Commit the updated assets with your changes. Keep private drafts and site settings
+outside docs. [Third-party notices](docs/lib/NOTICE.txt).

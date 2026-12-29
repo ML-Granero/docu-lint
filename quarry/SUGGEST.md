@@ -10,10 +10,10 @@ open and follow this file.
 - **Output:** a Quarry document with **only suggestions and comments**. Nothing in this playbook
   edits the post, the Quarry document's text, or git.
 - Three kinds of item:
-  - **Script suggestions** come from the lint's fixed replacements (signed **Blog lint**). They stay
+  - **Script suggestions** come from the lint's fixed replacements (signed **Docu Lint**). They stay
     exactly as the rules define them.
   - **Agent suggestions** are your rewrites of flagged sentences (signed with your agent name).
-  - **Comments** hold everything else (signed **Blog lint**).
+  - **Comments** hold everything else (signed **Docu Lint**).
 - **Not in scope:** publishing, merging, or editing a PR itself, and rewriting text that wasn't
   flagged. The only write outside Quarry is step 6's save: one new commit on the post's PR, after
   the writer says yes.
@@ -155,7 +155,7 @@ means the combination: change or drop one rewrite.
   `preview` and the coherence pass again, then `post`. On the second run, rewrites that still fail
   become comments. Goals still missed never block: `post` prints them for you, and `compare` shows
   them to the writer.
-- **Success:** it posts script suggestions and comments as **Blog lint** and your rewrites under
+- **Success:** it posts script suggestions and comments as **Docu Lint** and your rewrites under
   your agent name, then opens the Quarry document in the browser and prints its URL (add
   `--no-browser` in a session without a browser). Running it again on the same document skips items
   that are already open.
@@ -222,7 +222,7 @@ has new commits since the round started, or is closed.
 
 After a save, say so and offer the next round without starting it:
 
-> Saved as a new commit on PR #N. Want me to run the blog lint on the new version?
+> Saved as a new commit on PR #N. Want me to run Docu Lint on the new version?
 
 If they say yes, open the lint view on the PR (`?source=pr&pr=N&file=<post>`) as
 `lint/AGENTS.md` describes. If they don't save, or the post isn't from a PR, the round
@@ -248,7 +248,7 @@ in the details:
 | Still open | ⏳ <N> suggestions and <M> comments still open. Say **next** when you're done, or **done** to wrap up as it is. |
 | Wrap-up | 📊 Here's what changed: then the comparison, as a short list (AI-likeness, rules fixed, what's still open). |
 | Save question | 💾 Save this version to PR #<N> as a new commit? |
-| Saved | ✅ Saved as a new commit on PR #<N>. Want me to run the blog lint on the new version? |
+| Saved | ✅ Saved as a new commit on PR #<N>. Want me to run Docu Lint on the new version? |
 | Something failed | ⚠️ <what failed, in one plain sentence>, and what you'll do or need from them. |
 
 ## Outputs

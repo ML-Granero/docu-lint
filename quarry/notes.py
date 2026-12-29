@@ -73,7 +73,7 @@ GUIDE = guide_note()
 
 
 def script_note(rule):
-    return SCRIPT.get(rule, "A small fix the blog lint suggests.")
+    return SCRIPT.get(rule, "A small fix Docu Lint suggests.")
 
 
 def comment_note(rule, finding_message=""):

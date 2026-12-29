@@ -84,6 +84,6 @@ def commit_and_push(repo, info, post_name, text, message):
 
 
 def message(post_name, comparison):
-    lines = [f"Apply blog lint review of {post_name}", "",
-             "Changes accepted in a Quarry review of the blog lint findings.", "", *comparison]
+    lines = [f"Apply Docu Lint review of {post_name}", "",
+             "Changes accepted in a Quarry review of Docu Lint findings.", "", *comparison]
     return "\n".join(lines)

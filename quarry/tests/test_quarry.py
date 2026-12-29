@@ -334,7 +334,7 @@ class Saving(unittest.TestCase):
     def test_commit_message_never_holds_the_quarry_link(self):
         msg = save.message("post.md", ["  AI-likeness  52 -> 3"])
         self.assertNotRegex(msg, r"https?://")
-        self.assertIn("Apply blog lint review of post.md", msg)
+        self.assertIn("Apply Docu Lint review of post.md", msg)
 
 
 class Light(unittest.TestCase):
@@ -442,7 +442,7 @@ class Next(unittest.TestCase):
     def test_waiting_lists_comments_whose_last_word_is_the_writers(self):
         rev = {"comments": [
             {"status": "open", "by": "Writer", "body": "Keep this line", "replies": []},
-            {"status": "open", "by": "Blog lint", "body": "Link text...", "replies": [{"by": "Writer", "body": "ok?"}]},
+            {"status": "open", "by": "Docu Lint", "body": "Link text...", "replies": [{"by": "Writer", "body": "ok?"}]},
             {"status": "open", "by": "Writer", "body": "Shorter?", "replies": [{"by": "Claude", "body": "Done"}]},
             {"status": "resolved", "by": "Writer", "body": "old", "replies": []}]}
         self.assertEqual([c["body"] for c in docstate.waiting(rev)], ["Keep this line", "Link text..."])
@@ -453,7 +453,7 @@ class Posting(unittest.TestCase):
         doc = client.Doc("http://127.0.0.1:1", "0")
         for op in ("replace_block_content", "delete_block", "suggestion.accept", "insert_markdown"):
             with self.assertRaises(client.QuarryError):
-                doc.add([{"op": op}], "clock", "Blog lint")
+                doc.add([{"op": op}], "clock", "Docu Lint")
 
     def test_doc_url_parsing(self):
         self.assertEqual(client.parse_doc_url("https://quarry.example.com/tmp/0dbb4bff"),

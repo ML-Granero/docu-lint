@@ -36,10 +36,29 @@ def _pack(name):
     return json.loads(path.read_text())["rules"] if path.exists() else None
 
 
-def load_rules(path=None):
+def profiles():
+    return json.loads((LINT / "profiles.json").read_text())
+
+
+def load_rules(path=None, profile="blog"):
     """rules.json plus the rule packs the site turns on; "plugins" lists the code plugins."""
     rules = json.loads(Path(path or LINT / "rules.json").read_text())
+    choices = profiles()
+    if profile not in choices:
+        raise ValueError(f"Unknown profile: {profile}")
+    settings = choices[profile]
+    rules["profile"] = profile
+    if profile != "blog":
+        excluded = {"we-voice", "concrete-numbers", "short-sentences", "sentence-length", "emdash-density"}
+        rules["rules"] = [r for r in rules["rules"] if r["id"] not in excluded]
+        rules["baseline"] = settings["description"]
+        for rule in rules["rules"]:
+            if rule["type"] == "headings":
+                rule.update(allow_title=True, message="Avoid skipped heading levels.")
+    rules["rules"].extend(settings.get("rules", []))
     plugins = {**rules.get("plugins", {}), **site().get("plugins", {})}
+    if profile != "blog":
+        plugins.pop("rooms", None)
     code, packs = {}, []
     for name, cfg in plugins.items():
         on = cfg.get("enabled", True)

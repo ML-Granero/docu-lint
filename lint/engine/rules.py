@@ -6,7 +6,7 @@ from .grading import apply_suppression, level, rule_message
 from .text import find
 
 
-def check_headings(body):
+def check_headings(body, allow_title=False):
     """No # heading in the body (the title renders as the page's H1); no skipped levels."""
     findings, prev = [], 1
     for n, line in enumerate(body, 1):
@@ -14,7 +14,7 @@ def check_headings(body):
         if not m:
             continue
         lvl = len(m.group(1))
-        if lvl == 1:
+        if lvl == 1 and not allow_title:
             findings.append({"line": n, "col": 0, "match": line.strip()[:60],
                              "message": "Top-level # heading in the body: the title already renders as the "
                                         "page's main heading. Use ## for sections."})
@@ -52,7 +52,7 @@ def _metric(r, res, ctx):
 
 
 def _headings(r, res, ctx):
-    res["findings"] = check_headings(ctx["body"])
+    res["findings"] = check_headings(ctx["body"], r.get("allow_title", False))
 
 
 def _frontmatter(r, res, ctx):

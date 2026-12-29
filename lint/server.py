@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local browser view for the blog lint.
+"""Local browser view for Docu Lint.
 
 Usage:
   python3 lint/server.py                   # opens http://127.0.0.1:8765
@@ -173,7 +173,7 @@ def bind(first_port):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Local browser view for the blog lint.")
+    ap = argparse.ArgumentParser(description="Local browser view for Docu Lint.")
     ap.add_argument("--post", action="append", default=[], metavar="FILE",
                     help="open the view on this post file (repeatable)")
     ap.add_argument("--pr", type=int, metavar="N", help="open the view on the blog post in this website PR")
@@ -191,7 +191,7 @@ def main():
         url += pr_query(a.pr)
     elif sources.LOCAL:
         url += f"/?source=local&file={quote(next(iter(sources.LOCAL)))}"
-    print(f"Blog lint view running at {url}  (Ctrl+C to stop)", flush=True)
+    print(f"Docu Lint view running at {url}  (Ctrl+C to stop)", flush=True)
     if not a.no_browser:
         webbrowser.open(url)
     try:

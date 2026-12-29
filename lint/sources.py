@@ -22,8 +22,8 @@ def drafts():
     return sorted(p.name for p in DRAFTS.glob("*.md*") if not p.name.endswith(".brief.md"))
 
 
-def rules():
-    return config.load_rules(RULES)
+def rules(profile="blog"):
+    return config.load_rules(RULES, profile)
 
 
 def site():
@@ -65,16 +65,16 @@ def pr_posts(n):
             "posts": [Path(f).name for f in files if re.fullmatch(rf"{re.escape(blog)}/[^/]+\.md", f)]}
 
 
-def lint_file(path, label, skip=(), site_ref=None):
+def lint_file(path, label, skip=(), site_ref=None, profile="blog"):
     lint.reload_engine()  # pick up lint edits without restarting the server
     importlib.reload(lint)
-    report = lint.run(path, rules(), site_ref, skip)
-    report["lines"] = Path(path).read_text().split("\n")
+    report = lint.run(path, rules(profile), site_ref, skip)
+    report["lines"] = lint.text.read_text(path).split("\n")
     report["file"] = label
     return report
 
 
-def _website_post(source, name, skip, pr):
+def _website_post(source, name, skip, pr, profile):
     """Lint a post from the website repo (live, or in a PR) via a temporary copy."""
     repo, ref, blog = site()
     if source == "pr":
@@ -89,7 +89,7 @@ def _website_post(source, name, skip, pr):
         path.write_text(text)
         where = f"PR #{pr}" if source == "pr" else ref
         return lint_file(path, f"{lint.WEBSITE_REMOTE} {where}: {blog}/{name}", skip,
-                         ref if source == "pr" else None)
+                         ref if source == "pr" else None, profile)
 
 
 def post_file(source, name, pr=None):
@@ -117,13 +117,13 @@ def post_file(source, name, pr=None):
     return path, ref if source == "pr" else None
 
 
-def lint_source(source, name, skip=(), pr=None):
+def lint_source(source, name, skip=(), pr=None, profile="blog"):
     if source == "local":
         if name not in LOCAL:
             raise FileNotFoundError(name)
-        return lint_file(LOCAL[name], str(LOCAL[name]), skip)
+        return lint_file(LOCAL[name], str(LOCAL[name]), skip, profile=profile)
     if source == "draft":
         if name not in drafts():
             raise FileNotFoundError(name)
-        return lint_file(DRAFTS / name, f"drafts/{name}", skip)
-    return _website_post(source, name, skip, pr)
+        return lint_file(DRAFTS / name, f"drafts/{name}", skip, profile=profile)
+    return _website_post(source, name, skip, pr, profile)

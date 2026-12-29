@@ -21,7 +21,7 @@ SUGGEST.md and REWRITE.md.
 preview writes the post with every rewrite applied, for the agent's coherence
 pass. post requires the brief and a coherence pass on the current preview,
 checks the agent's rewrites, and posts everything: script suggestions and
-comments signed "Blog lint", agent suggestions signed with --agent-name. It
+comments signed "Docu Lint", agent suggestions signed with --agent-name. It
 only adds comments and suggestions; it never edits the post or the document.
 
 compare saves the Quarry document's current text under the post's file name,
@@ -201,7 +201,7 @@ def post(a):
               if it["kind"] in ("suggestion", "comment") and i not in carried] + agent_comments
     write_guide(review, script, suggestions)
     script_ops, agent_ops = fresh(script), fresh(suggestions)
-    res = doc.add(script_ops, clock, "Blog lint")
+    res = doc.add(script_ops, clock, "Docu Lint")
     if agent_ops:
         doc.add(agent_ops, res["document_clock"] if res else clock, a.agent_name)
     review["posted"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")

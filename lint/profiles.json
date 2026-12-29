@@ -1,0 +1,26 @@
+{
+  "blog": {
+    "description": "Blog posts with a site-supplied title. Checks editorial voice, rhythm and formatting."
+  },
+  "general": {
+    "description": "Everyday writing. Checks wording, repetition, links and headings without blog style targets."
+  },
+  "docs": {
+    "description": "Technical instructions. Also flags words that can make a difficult step sound trivial.",
+    "rules": [
+      {"id":"assumed-ease","category":"style","type":"pattern","patterns":["\\b(?:simply|just|easily)\\s+(?:run|click|install|configure|set|open|add|use|select|enter)\\b"],"message":"Give the instruction directly. Include any prerequisite the reader needs."}
+    ]
+  },
+  "readme": {
+    "description": "Project introductions. Also looks for a heading that helps readers get started.",
+    "rules": [
+      {"id":"getting-started","category":"format","type":"required","patterns":["^#{1,6}\\s+.*\\b(?:install(?:ation|ing)?|setup|getting started|quick[ -]?start|usage|how to use|try it|examples?)\\b"],"message":"Add a section such as ## Quick start or ## Usage with a working example."}
+    ]
+  },
+  "changelog": {
+    "description": "Release notes. Also looks for a version, date or Unreleased heading.",
+    "rules": [
+      {"id":"release-heading","category":"format","type":"required","patterns":["^#{1,6}\\s+.*\\b(?:unreleased|v?\\d+\\.\\d+(?:\\.\\d+)?|\\d{4}-\\d{2}-\\d{2})\\b"],"message":"Group changes under a heading such as ## Unreleased or ## 1.2.0."}
+    ]
+  }
+}

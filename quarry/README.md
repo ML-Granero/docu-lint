@@ -6,9 +6,9 @@ the post, the document's text, or git. The lint itself stays a checker.
 
 | Item | Signed | From |
 |---|---|---|
-| Script suggestion | Blog lint | The lint's fixed replacements ("Github" → "GitHub") |
+| Script suggestion | Docu Lint | The lint's fixed replacements ("Github" → "GitHub") |
 | Agent suggestion | Claude or Codex | An agent's rewrite of a flagged sentence, re-linted before posting |
-| Comment | Blog lint | Findings no suggestion can fix, in one plain sentence each, plus a note on the title saying how the review works. Post-wide findings stay in the lint view. |
+| Comment | Docu Lint | Findings no suggestion can fix, in one plain sentence each, plus a note on the title saying how the review works. Post-wide findings stay in the lint view. |
 
 Agents follow [`SUGGEST.md`](./SUGGEST.md): the click on Fix with my agent is the go-ahead, and the
 writer steers afterwards by commenting in Quarry.

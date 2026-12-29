@@ -91,9 +91,19 @@ def blank_body(lines, fm, end):
     return body
 
 
+def read_text(path):
+    try:
+        value = Path(path).read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        raise ValueError(f"{Path(path).name}: save as UTF-8 text or paste the text into Docu Lint.") from None
+    if "\x00" in value:
+        raise ValueError("Open a plain text file or paste the document text.")
+    return value
+
+
 def load_post(path):
     """Return (frontmatter dict, list of body lines with original numbering)."""
-    lines = Path(path).read_text().split("\n")
+    lines = read_text(path).split("\n")
     fm, end = parse_frontmatter(lines)
     return fm, blank_body(lines, fm, end)
 
@@ -134,7 +144,7 @@ def metrics(body):
 def read_post(post, site_ref=None):
     """Everything the rules need about a post, read once."""
     fm, body = load_post(post)
-    raw = Path(post).read_text().split("\n")
+    raw = read_text(post).split("\n")
     off_by_line, off_whole = directives(raw)
     return {"path": post, "slug": Path(post).stem, "fm": fm, "raw": raw, "body": body,
             "prose": [mask(line) for line in body],  # phrase rules skip inline code and URLs

@@ -1,4 +1,4 @@
-# Blog content lint
+# Docu Lint
 
 Checks a blog post against fixed rules and reports findings with line numbers. It's a script,
 not an AI, so the same post always gets the same result. It reports only: nothing blocks or

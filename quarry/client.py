@@ -82,12 +82,12 @@ class Doc:
     def _guide_ops(self, guide_marks, make_op):
         """One op per open note of the tool's own whose text starts with one of guide_marks."""
         notes = [c for c in self.review().get("comments", [])
-                 if (c.get("body") or "").startswith(tuple(guide_marks)) and c.get("by") == "Blog lint"]
+                 if (c.get("body") or "").startswith(tuple(guide_marks)) and c.get("by") == "Docu Lint"]
         if not notes:
             return None
         return _request("POST", f"{self.api}/transactions", {
             "client_tx_id": f"docu-lint-{uuid.uuid4()}", "base_clock": self.blocks()["document_clock"],
-            "actor": {"kind": "agent", "id": AGENT_ID, "label": "Blog lint"},
+            "actor": {"kind": "agent", "id": AGENT_ID, "label": "Docu Lint"},
             "ops": [make_op(c) for c in notes]})
 
     def resolve_guide(self, *guide_marks):

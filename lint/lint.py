@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lint a blog post against rules.json. Reports findings; never blocks.
+"""Lint a document against rules.json. Reports findings; never blocks.
 
 Usage:
   lint.py POST.md [--skip PLUGIN[,PLUGIN]] [--rules rules.json] [--json] [--site-ref REF]
@@ -41,7 +41,7 @@ def reload_engine():
 def run(post, rules, site_ref=None, skip=()):
     ctx = text.read_post(post, site_ref)
     results = [rule_checks.evaluate(r, ctx) for r in rules["rules"] if r.get("plugin") not in skip]
-    report = {"file": str(post), "slug": ctx["slug"], "metrics": ctx["metrics"],
+    report = {"profile": rules.get("profile", "blog"), "file": str(post), "slug": ctx["slug"], "metrics": ctx["metrics"],
               "summary": grading.summarize(results), "results": results}
     if "ai_likeness" in rules:
         report["ai_likeness"] = ai.ai_likeness(ctx["prose"], ctx["metrics"], rules["ai_likeness"])
@@ -50,7 +50,11 @@ def run(post, rules, site_ref=None, skip=()):
 
 
 def parse_args():
-    ap = argparse.ArgumentParser(description="Lint blog posts. Reports only; never blocks.")
+    profiles = config.profiles()
+    ap = argparse.ArgumentParser(description="Docu Lint checks plain text, Markdown and MDX.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="\n".join(f"{k}: {v['description']}" for k, v in profiles.items()))
+    ap.add_argument("--profile", choices=profiles, default="blog", help="writing profile (default: blog)")
     ap.add_argument("posts", nargs="+")
     ap.add_argument("--skip", default="", metavar="PLUGIN[,PLUGIN]",
                     help="plugins to leave out of this run, e.g. --skip rooms")
@@ -58,7 +62,7 @@ def parse_args():
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--site-ref", help="website git ref to check assets against (e.g. a PR branch)")
     a = ap.parse_args()
-    rules = config.load_rules(a.rules)
+    rules = config.load_rules(a.rules, a.profile)
     skip = {s.strip() for s in a.skip.split(",") if s.strip()}
     available = {p.name for p in config.PLUGINS.iterdir() if p.is_dir() and not p.name.startswith(("_", "."))}
     unknown = skip - available
@@ -69,7 +73,10 @@ def parse_args():
 
 def main():
     a, rules, skip = parse_args()
-    output.emit([run(p, rules, a.site_ref, skip) for p in a.posts], a.json)
+    try:
+        output.emit([run(p, rules, a.site_ref, skip) for p in a.posts], a.json)
+    except (ValueError, OSError) as exc:
+        sys.exit(f"Docu Lint: {exc}")
 
 
 if __name__ == "__main__":

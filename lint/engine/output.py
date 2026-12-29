@@ -34,10 +34,10 @@ def ai_line(ai):
 
 
 def print_human(report):
-    print(report["file"])
+    print(report["file"], f"[{report.get('profile', 'blog')}]")
     for res in report["results"]:
         for f in res["findings"]:
-            where = f"line {f['line']}" if f["line"] else "post"
+            where = f"line {f['line']}" if f["line"] else "document"
             icon = paint(ICONS[res["level"]], res["level"])
             print(f"  {icon} {res['id']:<20} {res['severity']:<10} {where:<9} "
                   f"{f['match']!r:<40} {f['message']}")
