@@ -94,6 +94,11 @@ See [CLI and browser options](lint/README.md) for more detail.
 
 ## Run the tests
 
+With [Qlty CLI](https://qlty.sh/cli) and npm installed, run `npm run quality` to
+check the source with Bandit, Ruff and Biome, scan for duplication and complex
+functions, and run all Python tests. Qlty runs on the project code only. The web
+app never connects to Qlty. To run just the Python tests, use the commands below.
+
 ```sh
 python3 -m unittest discover -s lint/tests
 python3 -m unittest discover -s lint/plugins/rooms/tests

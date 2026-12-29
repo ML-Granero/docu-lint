@@ -1,1 +1,15 @@
-{"name":"docu-lint","private":true,"scripts":{"build":"node web/build.mjs"},"dependencies":{"@fontsource-variable/dm-sans":"6.0.1","@fontsource-variable/newsreader":"6.0.2","fflate":"0.8.2","pdfjs-dist":"5.4.624","pyodide":"0.27.7"}}
+{
+  "name": "docu-lint",
+  "private": true,
+  "scripts": {
+    "build": "node web/build.mjs",
+    "quality": "qlty check --all --no-fix --no-formatters --no-cloud-config --no-upgrade-check && qlty smells --all --no-snippets --no-cloud-config --no-upgrade-check && python3 -m unittest discover -s lint/tests && python3 -m unittest discover -s lint/plugins/rooms/tests && python3 -m unittest discover -s quarry/tests"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "6.0.1",
+    "@fontsource-variable/newsreader": "6.0.2",
+    "fflate": "0.8.2",
+    "pdfjs-dist": "5.4.624",
+    "pyodide": "0.27.7"
+  }
+}

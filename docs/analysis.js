@@ -31,22 +31,22 @@ export function acknowledge(parent){
 }
 export function badge(parent,level,severity){
   const text=grades[level]||grades.none
-  const b=el(parent,'span',severity?text+' · '+severity:text)
-  b.className='grade '+(level||'none')
+  const b=el(parent,'span',severity?`${text} · ${severity}`:text)
+  b.className=`grade ${level||'none'}`
 }
 function panel(parent,title,summary,level){
   const box=el(parent,'details')
   const label=el(box,'summary')
   el(label,'strong',title)
   const value=el(label,'span',summary)
-  value.className='grade '+(level||'none')
+  value.className=`grade ${level||'none'}`
   return box
 }
 function bar(parent,title,value,tone){
   const row=el(parent,'div')
   row.className='row'
   el(row,'strong',title)
-  el(row,'span',value+'%')
+  el(row,'span',`${value}%`)
   const meter=el(parent,'progress')
   meter.max=100
   meter.value=value
@@ -55,37 +55,46 @@ function bar(parent,title,value,tone){
 }
 function locationLinks(parent,lines,jump){
   for(const n of [...new Set(lines)].slice(0,5)){
-    el(parent,'button','Line '+n).onclick=()=>jump(n)
+    el(parent,'button',`Line ${n}`).onclick=()=>jump(n)
   }
 }
 function mixText(mix){
-  return roomNames.map((name,i)=>name+' '+mix[i+1]+'%').join(' · ')
+  return roomNames.map((name,i)=>`${name} ${mix[i+1]}%`).join(' · ')
 }
 export function analysis(parent,report,jump){
   parent.replaceChildren()
   const rows=[]
+  categoriesPanel(parent,report,rows)
+  aiPanel(parent,report.ai_likeness,rows,jump)
+  if(report.rooms) roomsPanel(parent,report.rooms,rows,jump)
+  return rows
+}
+
+function categoriesPanel(parent,report,rows){
   const cards=el(parent,'div')
   cards.className='cards'
   for(const [key,v] of Object.entries(report.summary)){
     const title=categories[key]||key
-    const score=v.passed+'/'+v.total+' passed'
+    const score=`${v.passed}/${v.total} passed`
     const card=panel(cards,title,score,v.level)
-    rows.push(title+' · '+score)
+    rows.push(`${title} · ${score}`)
     for(const rule of report.results.filter(r=>r.category===key)){
       const row=el(card,'div')
       row.className='row rule'
       el(row,'span',rule.id.replaceAll('-',' '))
       badge(row,rule.level)
-      rows.push('  '+rule.id+' — '+(grades[rule.level]||grades.none))
+      rows.push(`  ${rule.id} — ${grades[rule.level]||grades.none}`)
     }
   }
-  const ai=report.ai_likeness
-  const score=ai.score===null?'150+ words needed':ai.score+'/100 · '+ai.band
+}
+
+function aiPanel(parent,ai,rows,jump){
+  const score=ai.score===null?'150+ words needed':`${ai.score}/100 · ${ai.band}`
   const detail=panel(parent,'AI-likeness',score,ai.level)
   el(detail,'p',ai.note||'The nine bars show how strongly each pattern appears on the checker’s scale. The overall score weights some patterns more heavily.')
   el(detail,'p',disclaimer)
   el(detail.querySelector('summary'),'small','  ·  Writing patterns only. Cannot determine authorship.')
-  rows.push('','AI-likeness · '+score,ai.note||disclaimer)
+  rows.push('',`AI-likeness · ${score}`,ai.note||disclaimer)
   const grid=el(detail,'div')
   grid.className='signals'
   for(const s of ai.signals){
@@ -94,44 +103,43 @@ export function analysis(parent,report,jump){
     el(card,'p',signals[s.id])
     const lines=s.hits.map(h=>h.line)
     locationLinks(card,lines,jump)
-    rows.push(s.label+' · '+s.strength+'% strength',signals[s.id])
-    if(lines.length) rows.push('Lines '+[...new Set(lines)].join(', '))
+    rows.push(`${s.label} · ${s.strength}% strength`,signals[s.id])
+    if(lines.length) rows.push(`Lines ${[...new Set(lines)].join(', ')}`)
   }
-  const r=report.rooms
-  if(r){
-    const box=panel(parent,'Three Rooms',r.level==='not-enough'?'Insufficient evidence':r.level,'none')
-    box.open=true
-    const settings=[r.options.product,r.options.domain].filter(Boolean).join(' · ')
-    if(settings) el(box,'p',settings)
-    el(box,'p',r.summary)
-    rows.push('','Three Rooms',settings,r.summary)
-    if(r.level!=='not-enough'){
-      const d=r.details
-      const mix=el(box,'div')
-      mix.className='signals'
-      const questions=['What changed?','Who benefits or loses?','How does your product help?']
-      roomNames.forEach((name,i)=>{
-        const card=el(mix,'section')
-        bar(card,(i+1)+'. '+name,d.mix[i+1],'room')
-        el(card,'p',questions[i])
-      })
-      rows.push(mixText(d.mix))
-      for(const suggestion of r.suggestions){
-        const p=el(box,'p',suggestion.text)
-        locationLinks(p,suggestion.lines||[],jump)
-        rows.push(suggestion.text)
-      }
-      if(r.minor){el(box,'p',r.minor);rows.push(r.minor)}
-      const sections=el(box,'details')
-      el(sections,'summary','Section breakdown · '+d.coverage+'% of text matched signals')
-      for(const section of d.sections){
-        const label=section.title+' — '+(section.share?mixText(section.mix):'No matching signals')
-        locationLinks(el(sections,'p',label),[section.line],jump)
-        rows.push(label)
-      }
+}
+
+function roomsPanel(parent,r,rows,jump){
+  const box=panel(parent,'Three Rooms',r.level==='not-enough'?'Insufficient evidence':r.level,'none')
+  box.open=true
+  const settings=[r.options.product,r.options.domain].filter(Boolean).join(' · ')
+  if(settings) el(box,'p',settings)
+  el(box,'p',r.summary)
+  rows.push('','Three Rooms',settings,r.summary)
+  if(r.level!=='not-enough'){
+    const d=r.details
+    const mix=el(box,'div')
+    mix.className='signals'
+    const questions=['What changed?','Who benefits or loses?','How does your product help?']
+    roomNames.forEach((name,i)=>{
+      const card=el(mix,'section')
+      bar(card,`${i+1}. ${name}`,d.mix[i+1],'room')
+      el(card,'p',questions[i])
+    })
+    rows.push(mixText(d.mix))
+    for(const suggestion of r.suggestions){
+      const p=el(box,'p',suggestion.text)
+      locationLinks(p,suggestion.lines||[],jump)
+      rows.push(suggestion.text)
     }
-    acknowledge(el(box,'p'))
-    rows.push(credit,author)
+    if(r.minor){el(box,'p',r.minor);rows.push(r.minor)}
+    const sections=el(box,'details')
+    el(sections,'summary',`Section breakdown · ${d.coverage}% of text matched signals`)
+    for(const section of d.sections){
+      const label=`${section.title} — ${section.share?mixText(section.mix):'No matching signals'}`
+      locationLinks(el(sections,'p',label),[section.line],jump)
+      rows.push(label)
+    }
   }
-  return rows
+  acknowledge(el(box,'p'))
+  rows.push(credit,author)
 }

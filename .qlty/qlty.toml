@@ -1,0 +1,22 @@
+config_version = "0"
+
+# Check source files once. These paths contain third-party or generated code.
+exclude_patterns = ["docs/lib/**", "docs/engine.json", "**/node_modules/**", "**/__pycache__/**"]
+test_patterns = ["**/tests/**"]
+
+[smells]
+mode = "comment"
+
+[[source]]
+name = "default"
+default = true
+
+[[plugin]]
+name = "bandit"
+
+[[plugin]]
+name = "ruff"
+drivers = ["lint"]
+
+[[plugin]]
+name = "biome"

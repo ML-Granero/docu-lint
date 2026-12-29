@@ -1,8 +1,6 @@
 """Suggestions: what the leading Room is missing, parts pulling elsewhere, order, splits."""
-import re
 
 from rooms_score import ROOMS, ranked, top_room
-
 
 
 # --- Completeness checks for the leading Room --------------------------------

@@ -36,7 +36,7 @@ function office(bytes, word) {
       if(p.localName==='h') level=p.getAttribute('text:outline-level')||1
       text=p.textContent
     }
-    return (level>=1 && level<=6 ? '#'.repeat(level)+' ' : '')+text
+    return (level>=1 && level<=6 ? `${'#'.repeat(level)} ` : '')+text
   }).join('\n\n')
 }
 function html(text){
@@ -44,13 +44,13 @@ function html(text){
   const template = document.createElement('template')
   template.innerHTML=text
   const root=template.content
-  root.querySelectorAll('script,style,iframe,noscript,template,svg,title,object').forEach(n=>n.remove())
+  root.querySelectorAll('script,style,iframe,noscript,template,svg,title,object').forEach(n=>{n.remove()})
   for(const el of root.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,section,div,br,tr,pre,article')){
-    el.before('\n'+(el.tagName.startsWith('H')?'#'.repeat(+el.tagName[1])+' ':''))
+    el.before(`\n${el.tagName.startsWith('H')?`${'#'.repeat(+el.tagName[1])} `:''}`)
     el.after('\n')
   }
-  for(const el of root.querySelectorAll('a[href]')) el.replaceWith('['+el.textContent+'](link)')
-  for(const el of root.querySelectorAll('img')) el.replaceWith('!['+(el.getAttribute('alt')||'')+'](image)')
+  for(const el of root.querySelectorAll('a[href]')) el.replaceWith(`[${el.textContent}](link)`)
+  for(const el of root.querySelectorAll('img')) el.replaceWith(`![${el.getAttribute('alt')||''}](image)`)
   return root.textContent.replace(/\n\s*\n/g,'\n\n').trim()
 }
 async function pdf(bytes){
@@ -70,7 +70,7 @@ async function pdf(bytes){
       page.cleanup()
     }
     if(empty===pages.length) fail('No selectable text found. Scans and images are unsupported.')
-    return {text:pages.join('\n\n'),note:'PDF text only. Check the reading order.'+(empty?' Pages without text were skipped.':'')}
+    return {text:pages.join('\n\n'),note:`PDF text only. Check the reading order.${empty?' Pages without text were skipped.':''}`}
   } finally {await task.destroy()}
 }
 export async function readFile(file){

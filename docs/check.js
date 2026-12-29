@@ -4,7 +4,7 @@ async function init() {
   const files = await (await fetch('./engine.json')).json()
   py.FS.mkdirTree('/app/engine')
   py.FS.mkdirTree('/app/plugins/rooms')
-  for (const [name, source] of Object.entries(files)) py.FS.writeFile('/app/'+name, source)
+  for (const [name, source] of Object.entries(files)) py.FS.writeFile(`/app/${name}`, source)
   py.runPython(`
 import sys, json
 sys.path[:0] = ['/app', '/app/plugins/rooms']
@@ -32,7 +32,7 @@ def check(profile, disabled, options):
   return py
 }
 const ready = init().catch(e=>{console.error(e); postMessage({error:'Could not load the checker. Refresh the page and try again.'})})
-onmessage = async ({data:{id,text,profile,disabled,rooms}}) => {
+self.onmessage = async ({data:{id,text,profile,disabled,rooms}}) => {
   const py = await ready
   if (!py) return
   try {
