@@ -1,5 +1,11 @@
 # What’s new in Docu Lint
 
+## December 30, 2026
+
+### Share feedback without losing your place
+
+The footer now links to the [GitHub project](https://github.com/ML-Granero/docu-lint). Choose [Report a bug](https://github.com/ML-Granero/docu-lint/issues/new?template=bug.md) or [Suggest an improvement](https://github.com/ML-Granero/docu-lint/issues/new?template=suggestion.md) to open a short form in a new tab. Your draft stays in Docu Lint. Feedback is public, so please leave out private text.
+
 ## December 29, 2026
 
 ### Take your draft and feedback to your AI agent

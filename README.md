@@ -8,6 +8,14 @@ No account, API key or document upload is required.
 
 The public app runs without Quarry. GitHub Pages serves the app files, and your browser checks your writing on your device.
 
+## Feedback
+
+[GitHub project](https://github.com/ML-Granero/docu-lint) · [Report a bug](https://github.com/ML-Granero/docu-lint/issues/new?template=bug.md) · [Suggest an improvement](https://github.com/ML-Granero/docu-lint/issues/new?template=suggestion.md)
+
+Sign in to GitHub to post feedback. [Browse existing issues](https://github.com/ML-Granero/docu-lint/issues) to see
+whether someone has already raised your idea. Reports are public, so please use
+made-up examples and leave out private drafts.
+
 ## Check a document
 
 Choose **Try a sample**, paste text or drop a file onto the page. Select a writing
